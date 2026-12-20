@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Kaizen</title>
+<meta name="claude:search" content="Kaizen is a phone-first, turn-based battle game in a Japanese woodblock-print style. You run an American insurer's new office in Tokyo and win districts on the Yamanote line by out-pitching conglomerate consultants: swipe each line of corporate jargon as waffle or real, then play hanafuda-style cards. It is a satire of corporate speak, like a Pokémon battle crossed with a swipe game.">
+<meta name="theme-color" content="#1f3c6e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="frame">
+  <main id="app" aria-live="polite"><p class="boot">Kaizen</p></main>
+  <div id="petals" aria-hidden="true"></div>
+  <div id="grain" aria-hidden="true"></div>
+  <div id="topbtns">
+    <button id="snd" class="round" aria-label="Sound on or off"></button>
+  </div>
+  <div id="watchpill" hidden><span class="dot"></span><span>Watching</span><button id="takeover">Play</button></div>
+</div>
+<script src="js/art-ready.js"></script>
+<script src="js/data.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/art.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
