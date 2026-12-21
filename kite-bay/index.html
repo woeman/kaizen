@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#142c47">
+<title>Kite Bay Wind Farm · Kaizen</title>
+<meta name="description" content="Three offshore turbines. One incoming storm. What will you protect? A short woodblock game from Kaizen.">
+<link rel="preload" as="image" href="bay.jpg">
+<link rel="stylesheet" href="bay.css">
+<script defer src="sound.js"></script>
+<script defer src="sea.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <symbol id="bolt" viewBox="0 0 24 24"><path d="M14 1 3 14h7l-1 9L21 9h-8z" fill="currentColor" stroke-width="1"/></symbol>
+  <symbol id="coins" viewBox="0 0 24 24"><ellipse cx="11.8" cy="5.5" rx="8.6" ry="3.7"/><path d="M3.2 6v11c0 5.4 17.2 5.4 17.2 0V6M3.2 11.2c0 5.4 17.2 5.4 17.2 0M8 9v4m8 2v4"/></symbol>
+  <symbol id="scope" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.4"/><path d="m16 16 6 6M10 5v5l-4 2m4-2 4 2"/></symbol>
+  <symbol id="wind" viewBox="0 0 24 24"><path d="M2 8h10a3 3 0 1 0-3-3M1 12h18a3 3 0 1 0-3-3M3 16h10a3 3 0 1 1-3 3"/></symbol>
+  <symbol id="cut" viewBox="0 0 24 24"><circle cx="6" cy="16" r="2.5"/><circle cx="18" cy="16" r="2.5"/><path d="M1 16h2m18 0h2M8 14l10-9"/></symbol>
+  <symbol id="cover" viewBox="0 0 24 24"><path d="M12 1v2M2 13a10 10 0 0 1 20 0q-2.5-2.4-5 0-2.5-2.4-5 0-2.5-2.4-5 0-2.5-2.4-5 0ZM12 13v6a2.6 2.6 0 0 1-5.2 0M7 12q0-6 5-9 5 3 5 9"/></symbol>
+  <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v7h7M3 11a9 9 0 1 1 1.6 6" stroke-width="2.6"/></symbol>
+  <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z" fill="currentColor"/></symbol>
+</defs>
+</svg>
+<main>
+  <header>
+    <a class="home" href="../index.html" aria-label="Back to Kaizen title">
+      <svg viewBox="0 0 24 24"><path d="m12 5-7 7 7 7M5 12h16"/></svg>
+    </a>
+    <div><span class="brand">KAIZEN</span><h1>Kite Bay Wind Farm</h1></div>
+    <button id="sound" aria-label="Sound" aria-pressed="true">
+      <svg viewBox="0 0 24 24"><use href="#speaker"/><path class="on" d="M16 8q3 4 0 8m3-11q5 7 0 14"/><path class="off" d="m16 9 6 6m-6 0 6-6"/></svg>
+    </button>
+  </header>
+  <section id="bay" aria-label="Inspect the three offshore turbines">
+    <img src="bay.jpg" fetchpriority="high" alt="" draggable="false">
+    <canvas aria-hidden="true"></canvas>
+    <button class="turbine" aria-label="Inspect turbine A"><span>A</span></button>
+    <button class="turbine" aria-label="Inspect turbine B"><span>B</span></button>
+    <button class="turbine" aria-label="Inspect turbine C"><span>C</span></button>
+    <div id="weather"><svg><use href="#wind"/></svg><span>Gale warning</span></div>
+  </section>
+  <div class="report" role="status" aria-atomic="true">
+    <div class="stamp"><svg><use id="seal" href="#scope"/></svg></div>
+    <div><h2 id="headline">Tap a turbine to inspect</h2>
+    <p id="description">All three share one line to shore.</p></div>
+  </div>
+  <div class="meters">
+    <b id="stage">Before the storm</b>
+    <div><span><svg><use href="#bolt"/></svg>Power</span><strong id="power">3 MW</strong></div>
+    <div><span><svg><use href="#coins"/></svg>Cash</span><strong id="cash">¥100k</strong></div>
+  </div>
+  <section id="decision" aria-labelledby="prompt">
+    <div class="caption">
+      <h2 id="prompt">Your move</h2>
+      <span class="price">Upfront</span><span class="outcome">Power</span><span class="outcome">Cash</span>
+    </div>
+    <div id="choices"></div>
+    <button id="run" disabled><svg><use href="#wind"/></svg><span>Run the storm</span></button>
+  </section>
+  <noscript>Enable JavaScript to play Kite Bay.</noscript>
+</main>
+</body>
+</html>

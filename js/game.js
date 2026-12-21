@@ -78,7 +78,7 @@
     petals(true); SND.music('calm');
     const has = load();
     screen('title', `
-      <div class="tart">${titleArt()}</div>
+      <div class="tart"><img class="art" fetchpriority="high" src="art/title-wave.jpg" alt="" draggable="false"></div>
       <div class="cartouche"><span class="jp">改善</span></div>
       <div class="tbody">
         <h1>Kaizen</h1>
@@ -86,13 +86,31 @@
         <div class="col">
           <button class="btn big" id="play">${icon('play', 28)}<span>${has && has.won.length ? 'Continue' : 'Play'}</span></button>
           <button class="btn ghostbtn" id="watch">${icon('eye', 26)}<span>Watch me play</span></button>
+          <a id="kite" href="kite-bay/index.html">
+            <span class="postcard" aria-hidden="true">
+              <svg viewBox="0 0 64 56" fill="#fff3d6" stroke="#181e2a" stroke-width="1.3">
+                <path d="M31 24L29 55H36L33 24Z"/><path d="M30 25L7 34Q15 34 32 28L50 47Q48 41 35 24L38 1Q34 6 31 24Z"/>
+                <circle cx="32" cy="25" r="3"/>
+              </svg>
+            </span>
+            <span><small>Wind farm</small>Kite Bay</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+          </a>
           ${has && has.won.length ? '<button class="link" id="restart">New game</button>' : ''}
         </div>
       </div>`);
     document.getElementById('play').onclick = () => { SND.fx.tap(); if (has && has.won.length) { G = has; map(); } else { G = fresh(); intro(); } };
     document.getElementById('watch').onclick = () => { SND.fx.tap(); startWatch(); };
     const rs = document.getElementById('restart'); if (rs) rs.onclick = () => { G = fresh(); save(); intro(); };
-    onKey = k => { if (k === 'enter' || k === ' ') document.getElementById('play').click(); if (k === 'w') document.getElementById('watch').click(); };
+    onKey = (k, e) => {
+      if (e.altKey || e.metaKey || e.ctrlKey || e.repeat) return;
+      if (k === 'enter' || k === ' ') {
+        if (e.target.closest('a,button')) return;
+        e.preventDefault();
+        document.getElementById('play').click();
+      }
+      if (k === 'w') document.getElementById('watch').click();
+    };
   }
 
   function startWatch() {

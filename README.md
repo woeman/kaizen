@@ -13,6 +13,12 @@ Everything in it is made up: the companies, the people and every number.
 - **Your turn:** tap one of three cards. Buzzword cards (the bees) are cheap shots that cost you credibility, but three in a row is buzzword bingo for triple damage. Plain English heals you.
 - **Watch me play:** the game plays itself, with a red dot showing each tap. Tap Play to take over.
 
+## Kite Bay Wind Farm
+
+Open **Wind farm · Kite Bay** on the title screen or go directly to [Kite Bay](kite-bay/index.html). Inspect A, B and C, choose a response and run the gale. After the first run, select any row and replay the same storm. Every run starts at 3 MW and ¥100k. Disconnecting B protects the other two turbines. Insurance only changes cash.
+
+Kite Bay runs in its own page and keeps no progress. It respects the card game's mute preference on entry. Its own sound switch lasts for the visit. On a keyboard use A/B/C to inspect, 1/2/3 to choose, Enter on the run button to play and M for sound. The controls below apply to the card game.
+
 ## Controls on a computer
 
 - Left arrow or A: Waffle. Right arrow or D: Real.
@@ -25,10 +31,11 @@ Everything in it is made up: the companies, the people and every number.
 
 | Path | What it holds |
 |---|---|
-| `index.html` | The page. |
+| `index.html` | The card game and title menu. |
+| `kite-bay/` | The independent wind farm game, storm artwork and audio. |
 | `css/style.css` | All styling, animation and the phone layout. |
 | `js/data.js` | All the writing and numbers: districts, consultants, their jargon lines, products, cards. Edit lines here. |
-| `js/art.js` | Every picture, drawn in code as SVG. Each one is a slot that a finished image can replace. |
+| `js/art.js` | Card game pictures, drawn in code as SVG. Each one is a slot that a finished image can replace. |
 | `js/art-ready.js` | The list of finished images that have been dropped into `art/`. |
 | `js/sound.js` | All sound, made in code: koto plucks, taiko, wooden clappers, the hanko stamp, and two music loops. |
 | `js/game.js` | Screens, battles, watch-me-play and controls. |

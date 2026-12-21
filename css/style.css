@@ -62,17 +62,44 @@ h2 em, .wants em { font-style: normal; color: var(--verm); }
 @keyframes fall { 0% { transform: translate(0, -20px) rotate(0) scale(var(--s)); } 50% { transform: translate(40px, 50vh) rotate(200deg) scale(var(--s)); } 100% { transform: translate(-10px, 105vh) rotate(420deg) scale(var(--s)); } }
 
 /* --- Title --- */
-.title .tart { position: absolute; inset: 0 0 32% 0; }
-.title .tart .sway { animation: sway 6s ease-in-out infinite; transform-origin: 50% 100%; }
-@keyframes sway { 50% { transform: translateY(-5px) skewX(-1.5deg); } }
-.cartouche { position: absolute; top: max(70px, calc(env(safe-area-inset-top) + 60px)); left: 18px; background: var(--paper2); border: 3px solid var(--ink);
-  outline: 2px solid var(--ink); outline-offset: 3px; padding: 14px 8px; writing-mode: vertical-rl; }
-.cartouche .jp { font: 800 34px/1 var(--mincho); letter-spacing: .2em; }
-.title .tbody { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: var(--paper); border-top: 4px solid var(--ink);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px 20px calc(16px + env(safe-area-inset-bottom)); }
-.title h1 { font-size: clamp(44px, 13vw, 60px); letter-spacing: -.01em; }
-.title .tag { margin: 0 0 12px; font-weight: 700; }
-.title .link { color: var(--ink); }
+.title { display: flex; flex-direction: column; overflow-y: auto; touch-action: pan-y; }
+.title .tart { position: relative; flex: 1 0 160px; overflow: hidden; }
+.title .tart img { position: absolute; inset: 0; object-position: center 61%; }
+.cartouche { position: absolute; top: max(25px, calc(env(safe-area-inset-top) + 14px)); left: 22px; background: var(--paper2); border: 2px solid var(--ink);
+  outline: 2px solid var(--ink); outline-offset: 3px; padding: 12px 6px; writing-mode: vertical-rl; }
+.cartouche .jp { font: 800 32px/1 var(--mincho); letter-spacing: .16em; }
+.title .tbody { position: relative; flex: none; background: var(--paper); border-top: 4px solid var(--ink);
+  display: flex; flex-direction: column; align-items: center; padding: 13px 18px calc(23px + env(safe-area-inset-bottom)); }
+.title h1 { display: flex; align-items: center; gap: 14px; font-size: clamp(43px, 12vw, 55px); letter-spacing: -.035em; }
+.title h1:before,.title h1:after {content:'';width:38px;border-top:1px solid var(--verm);border-bottom:2px solid var(--verm);height:3px;}
+.title .tag { margin: 4px 0 13px; font-weight: 700; font-size: clamp(13px,3.9vw,16px); }
+.title .col { width: min(100%, 334px); display: grid; grid-template-columns: 1fr 1.16fr; gap: 15px 10px; }
+.title .btn { min-width: 0; padding: 0 8px; gap: 6px; font-size: clamp(16px,4.55vw,19px); min-height: 52px; }
+.title .btn.ghostbtn { font-size: clamp(14px,3.8vw,16px); }
+.title .btn .ico { width: 21px; margin:0; }
+.title .link { color: var(--ink); grid-column: span 2; margin: -7px auto -14px; font-size: 15px; min-height:44px; }
+#kite { grid-column: span 2; background: #182f4b; color: #fff2d3; text-decoration: none; border: 2px solid var(--ink); border-radius: 9px; box-shadow: 0 3px var(--ink),inset 0 0 0 1px #ddb567;
+  display: flex; gap: 13px; align-items: center; padding-right: 14px; overflow: hidden; min-height: 69px; font: 800 23px/1.12 var(--mincho); }
+#kite .postcard { align-self:stretch; width:29%; display:flex; justify-content:center; align-items:flex-end; background: #2d4659 url('../kite-bay/bay.jpg') center / cover; border-right:1px solid #ddb567; }
+#kite .postcard svg { height:60px; }
+#kite small {display:block;font:900 11px/1.48 var(--round);letter-spacing:.15em;text-transform:uppercase;color:#f5ce74;}
+#kite > svg { margin-left:auto; }
+#kite:active {transform:translateY(2px); box-shadow:none;}
+#kite:focus-visible {outline:3px solid var(--gold);outline-offset:3px}
+@media (max-height:700px) {
+  .title .tbody {padding-top:8px;padding-bottom:calc(15px + env(safe-area-inset-bottom));}
+  .title h1 {font-size:38px}
+  .title .tag {margin:2px 0 8px}
+  .title .btn {min-height:46px}
+  .title .col {row-gap:12px}
+  #kite {min-height:58px;font-size:21px}
+  #kite .postcard svg {height:53px}
+  .cartouche .jp {font-size:24px}
+}
+@media (max-width:365px) {
+  .title .btn {padding:0 4px}
+  .title .btn .ico {width:18px}
+}
 
 /* --- Intro --- */
 .intro .introart { position: absolute; inset: 0 0 48% 0; }
