@@ -162,6 +162,40 @@ function skyline(d) {
     ${bldg(120, 52, 160, '#3d6270', 400, true, '#cfe5e8')}${bldg(230, 56, 180, '#36596a', 400, true, '#cfe5e8')}
     <rect x="-10" y="356" width="420" height="14" fill="#8a8d86" ${S2}/>${[20, 110, 200, 290, 380].map(x => `<rect x="${x}" y="370" width="12" height="30" fill="#8a8d86" ${S2}/>`).join('')}
     <g class="train"><path d="M60 340 h220 q50 0 70 14 h-290 z" fill="#f4f1e6" ${S2}/><path d="M60 350 h290" stroke="#2a5590" stroke-width="4"/>${[80, 110, 140, 170, 200, 230, 260].map(x => `<rect x="${x}" y="342" width="16" height="6" fill="#2a3b4a"/>`).join('')}</g>`;
+  if (d.id === 'ueno') return `
+    ${bldg(-8, 70, 80, '#5a4a3c', 400, false)}${bldg(338, 72, 90, '#534538', 400, false)}
+    <path d="M90 310 Q200 250 310 310 L292 310 L292 400 L108 400 L108 310 Z" fill="#6a5340" ${S}/>
+    <path d="M78 314 Q200 248 322 314 Q314 300 326 292 Q200 228 74 292 Q86 300 78 314Z" fill="#2f3a32" ${S}/>
+    <rect x="176" y="338" width="48" height="62" fill="${VERM}" ${S2}/>
+    ${lantern(140, 322)}${lantern(260, 322)}${lantern(40, 350, '#e0a43a')}${lantern(360, 350, '#e0a43a')}
+    <path d="M20 400 Q70 340 120 400" fill="#3f6a45" ${S2}/><path d="M280 400 Q330 330 390 400" fill="#3a6240" ${S2}/>`;
+  if (d.id === 'ikebukuro') return `
+    ${bldg(-8, 58, 200, '#3a4a68')}${bldg(50, 50, 250, '#31405c')}${bldg(300, 54, 230, '#364664')}${bldg(354, 56, 180, '#3d4e6c')}
+    ${bldg(112, 64, 150, '#455676')}${bldg(228, 60, 170, '#3e5070')}
+    <rect x="150" y="300" width="100" height="100" fill="#c9b48a" ${S}/>
+    <rect x="168" y="330" width="64" height="70" fill="#2c3f58" ${S2}/>
+    <rect x="40" y="348" width="70" height="52" fill="#7fb2a8" ${S2}/><rect x="292" y="340" width="68" height="60" fill="#d6463e" ${S2}/>`;
+  if (d.id === 'akihabara') return `
+    ${bldg(-6, 48, 170, '#2a3d58', 400, true, '#9fe0d0')}${bldg(42, 44, 220, '#243650', 400, true, '#9fe0d0')}${bldg(314, 46, 200, '#2c4060', 400, true, '#9fe0d0')}${bldg(360, 50, 160, '#314868', 400, true, '#9fe0d0')}
+    ${[90, 150, 210, 270].map((x, i) => `<rect x="${x}" y="${250 + (i % 2) * 20}" width="52" height="${150 - (i % 2) * 20}" fill="${i % 2 ? '#3f8f7a' : '#d6463e'}" ${S2}/>`).join('')}
+    <rect x="120" y="330" width="160" height="18" fill="#e0a43a" ${S2}/>`;
+  if (d.id === 'ebisu') return `
+    ${bldg(-8, 70, 120, '#3a4a52', 400, true, '#f0d9a0')}${bldg(338, 72, 130, '#34444c', 400, true, '#f0d9a0')}
+    ${bldg(80, 56, 160, '#41545c')}${bldg(264, 58, 150, '#3c4e56')}
+    <rect x="150" y="318" width="100" height="82" fill="#d8c49a" ${S}/>
+    <path d="M150 318 L200 286 L250 318 Z" fill="#6a4a38" ${S}/>
+    <rect x="186" y="348" width="28" height="52" fill="#2c3a40" ${S2}/>
+    <path d="M20 400 Q80 350 140 400" fill="#4a6a48" ${S2}/><path d="M260 400 Q330 346 400 400" fill="#456444" ${S2}/>`;
+  if (d.id === 'shinjuku') return `
+    ${bldg(-10, 54, 280, '#2c3858', 400, true, '#f6d98a')}${bldg(44, 48, 310, '#243050', 400, true, '#f6d98a')}${bldg(308, 50, 300, '#2a3656', 400, true, '#f6d98a')}${bldg(358, 52, 250, '#314060', 400, true, '#f6d98a')}
+    ${bldg(104, 70, 220, '#3a4868')}${bldg(226, 68, 240, '#354464')}
+    <rect x="170" y="300" width="60" height="100" fill="#1f2a44" ${S}/>
+    <rect x="20" y="352" width="90" height="48" fill="#d6463e" ${S2}/><rect x="292" y="348" width="88" height="52" fill="#e0a43a" ${S2}/>`;
+  if (d.id === 'roppongi') return `
+    ${bldg(-6, 62, 210, '#3a2e4a', 400, true, '#f0c878')}${bldg(56, 50, 250, '#322844', 400, true, '#f0c878')}${bldg(294, 54, 240, '#362c48', 400, true, '#f0c878')}${bldg(348, 60, 190, '#3e3450', 400, true, '#f0c878')}
+    ${bldg(118, 72, 160, '#453858')}${bldg(214, 70, 180, '#403454')}
+    <rect x="40" y="348" width="80" height="52" fill="#d4a23c" ${S2}/><rect x="280" y="344" width="84" height="56" fill="#c8373b" ${S2}/>
+    <circle cx="200" cy="352" r="22" fill="#1b1b24" ${S2}/><circle cx="200" cy="352" r="10" fill="#d4a23c"/>`;
   // Marunouchi: the red-brick station with its domes, and glass towers behind.
   return `
     ${bldg(-6, 70, 260, '#3a2f45', 400, true, '#f6d98a')}${bldg(330, 80, 280, '#342a40', 400, true, '#f6d98a')}${bldg(70, 50, 200, '#43354f')}${bldg(282, 52, 210, '#43354f')}
@@ -210,6 +244,39 @@ function creature(id) {
       <path d="M40 150 C40 90 160 86 164 150 Z" fill="#3f7d5a" ${S}/>
       <path d="M66 148 L74 118 L102 108 L128 118 L138 148 M74 118 L102 128 L128 118 M102 128 L102 148 M52 136 L74 118 M150 136 L128 118" fill="none" stroke="${INK}" stroke-width="2.4"/>
       <path d="M38 150 H166" stroke="${INK}" stroke-width="3"/><path d="M42 150 Q102 164 162 150" fill="#d8c48a" ${S2}/>`;
+    if (id === 'heron') body = `
+      <path d="M70 150 L62 188 M88 150 L96 188" stroke="${INK}" stroke-width="3"/>
+      <ellipse cx="86" cy="128" rx="40" ry="24" fill="#dfe7ee" ${S}/>
+      <path class="wing" d="M70 118 C62 78 96 42 140 36 C128 58 132 70 118 82 C132 86 122 102 112 108 C116 118 102 124 92 128 Z" fill="#c5d4e0" ${S}/>
+      <path d="M118 82 C128 86 120 100 110 108" fill="none" stroke="${INK}" stroke-width="2"/>
+      <path d="M118 118 C150 108 158 78 168 62" fill="none" stroke="${INK}" stroke-width="8"/>
+      <path d="M118 118 C150 108 158 78 168 62" fill="none" stroke="#dfe7ee" stroke-width="3.4"/>
+      <circle cx="172" cy="58" r="9" fill="#dfe7ee" ${S}/>
+      <path d="M164 50 L178 46 L176 56 Z" fill="#e0a43a" ${S2}/>
+      <path d="M180 58 L204 62 L180 64 Z" fill="#7a6a3a" ${S2}/><circle cx="174" cy="57" r="2" fill="${INK}"/>
+      <path d="M168 48 Q176 28 188 40" fill="none" stroke="${INK}" stroke-width="2.4"/>`;
+    if (id === 'tanuki') body = `
+      <ellipse cx="96" cy="168" rx="18" ry="10" fill="#8a6a52" ${S}/><ellipse cx="138" cy="168" rx="16" ry="10" fill="#8a6a52" ${S}/>
+      <ellipse cx="112" cy="128" rx="52" ry="38" fill="#8a6a52" ${S}/>
+      <ellipse cx="112" cy="138" rx="28" ry="20" fill="#e8d3b0" ${S2}/>
+      <path d="M70 108 L58 78 L86 96 Z" fill="#8a6a52" ${S}/><path d="M154 108 L168 78 L140 96 Z" fill="#8a6a52" ${S}/>
+      <path d="M64 86 L58 78 L72 90 Z" fill="#c8373b"/><path d="M162 86 L168 78 L154 90 Z" fill="#c8373b"/>
+      <ellipse cx="96" cy="118" rx="10" ry="8" fill="#2a221c"/><ellipse cx="128" cy="118" rx="10" ry="8" fill="#2a221c"/>
+      <circle cx="98" cy="118" r="2.4" fill="#fbf6ea"/><circle cx="130" cy="118" r="2.4" fill="#fbf6ea"/>
+      <ellipse cx="112" cy="136" rx="7" ry="5" fill="#2a221c" ${S2}/>
+      <path d="M104 146 q8 6 16 0" fill="none" stroke="${INK}" stroke-width="2"/>
+      <path d="M160 140 C188 132 196 156 176 164 C168 150 164 146 160 140Z" fill="#6b5344" ${S}/>`;
+    if (id === 'fox') body = `
+      <path d="M58 150 L50 186 M78 152 L86 188" stroke="${INK}" stroke-width="3"/>
+      <ellipse cx="78" cy="132" rx="36" ry="22" fill="#e0782f" ${S}/>
+      <path d="M48 128 C20 120 8 148 28 160 C40 146 46 138 52 132Z" fill="#e0782f" ${S}/>
+      <path d="M28 160 C18 168 22 176 34 170" fill="#fbf6ea" ${S2}/>
+      <path d="M96 118 L88 78 L118 104 Z" fill="#e0782f" ${S}/><path d="M128 116 L150 74 L138 112 Z" fill="#e0782f" ${S}/>
+      <path d="M94 86 L90 80 L104 98 Z" fill="#fbf6ea"/><path d="M142 84 L148 76 L136 98 Z" fill="#fbf6ea"/>
+      <circle cx="108" cy="124" r="3" fill="${INK}"/><circle cx="128" cy="122" r="3" fill="${INK}"/>
+      <path d="M118 132 L112 142 L128 140 Z" fill="#2a221c" ${S2}/>
+      <path d="M112 148 q10 6 20 0" fill="none" stroke="${INK}" stroke-width="2"/>
+      <path d="M70 140 Q78 150 70 156" fill="#fbf6ea"/>`;
     if (id === 'koi') body = `
       <path d="M10 178 q20 -14 40 0 q20 14 40 0 q20 -14 40 0 q20 14 40 0" fill="none" stroke="#5f8cc0" stroke-width="5"/>
       ${[30, 60, 150].map(x => `<circle cx="${x}" cy="164" r="5" fill="#fbf6ea" ${S2}/>`).join('')}
@@ -351,12 +418,12 @@ function hanko(text, size = 120, col = VERM) {
 }
 
 // ------- The map: the Yamanote line loop over Tokyo (Fuji to the south-west, the bay to the south-east) ---------
-const MAP_POS = { sugamo: -100, tokyo: 8, shinagawa: 104, shibuya: 146 };
+const MAP_POS = { sugamo: -108, ikebukuro: -142, shinjuku: 188, shibuya: 156, ebisu: 128, shinagawa: 96, roppongi: 50, tokyo: 14, akihabara: -24, ueno: -64 };
 const MC = [200, 360], MR = [125, 225];
 function mapXY(deg) { const a = deg * Math.PI / 180; return [MC[0] + Math.cos(a) * MR[0], MC[1] + Math.sin(a) * MR[1]]; }
 
 function mapArt(state) {
-  const base = slot('map', () => `<svg class="art" viewBox="0 0 400 740" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  const base = slot('map', () => `<svg class="art" viewBox="0 0 400 740" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <rect width="400" height="740" fill="#efe0bd"/><rect width="400" height="740" fill="url(#asanoha)" opacity=".6"/>
       <rect width="400" height="70" fill="url(#topband)" opacity=".5"/>
       <path d="M260 0 C250 60 300 120 290 200 C284 250 330 300 400 320" fill="none" stroke="#5f8cc0" stroke-width="9" opacity=".45"/>
@@ -367,19 +434,20 @@ function mapArt(state) {
       <rect width="400" height="740" filter="url(#fibre)"/></svg>`);
   let loop = '';
   for (let i = 0; i < 30; i++) { const [x, y] = mapXY(i * 12); loop += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="#fbf6ea" stroke="${INK}" stroke-width="1.6"/>`; }
-  const stops = DISTRICTS.map((d, i) => {
+  const nextId = (DISTRICTS.find(d => !state.won.includes(d.id)) || {}).id;
+  const stops = DISTRICTS.map(d => {
     const [x, y] = mapXY(MAP_POS[d.id]);
-    const won = state.won.includes(d.id), next = i === state.won.length, locked = i > state.won.length;
+    const won = state.won.includes(d.id), next = d.id === nextId, locked = !won && !next;
     return `<g class="stop ${won ? 'won' : ''} ${next ? 'next' : ''} ${locked ? 'locked' : ''}" data-go="${d.id}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" role="button" aria-label="${d.name}">
-      ${next ? `<circle class="ring" r="38" fill="none" stroke="${VERM}" stroke-width="4"/>` : ''}
-      <circle r="30" fill="${won ? VERM : locked ? '#d8cfb8' : '#fbf6ea'}" ${S}/>
-      <text y="${won ? 2 : 7}" text-anchor="middle" font-family="Shippori Mincho B1, serif" font-weight="800" font-size="19" fill="${won ? '#fbf6ea' : locked ? '#8a826e' : INK}">${d.jp}</text>
-      ${won ? `<text y="18" text-anchor="middle" font-family="Shippori Mincho B1, serif" font-weight="800" font-size="11" fill="#fbf6ea">契約</text>` : ''}
-      ${d.boss && !won ? `<g transform="translate(24 -24)">${mon('crown', 22).replace('<svg', '<svg x="-11" y="-11"')}</g>` : ''}
-      <g transform="translate(0 48)"><rect x="-44" y="-12" width="88" height="23" rx="11.5" fill="${INK}"/><text y="4.5" text-anchor="middle" font-family="Zen Maru Gothic, sans-serif" font-weight="700" font-size="13" fill="#fbf6ea">${d.name}</text></g>
+      ${next ? `<circle class="ring" r="30" fill="none" stroke="${VERM}" stroke-width="3.4"/>` : ''}
+      <circle r="22" fill="${won ? VERM : locked ? '#d8cfb8' : '#fbf6ea'}" ${S}/>
+      <text y="${won ? 1 : 5}" text-anchor="middle" font-family="Shippori Mincho B1, serif" font-weight="800" font-size="${d.jp.length > 2 ? 11 : 15}" fill="${won ? '#fbf6ea' : locked ? '#8a826e' : INK}">${d.jp}</text>
+      ${won ? `<text y="15" text-anchor="middle" font-family="Shippori Mincho B1, serif" font-weight="800" font-size="9" fill="#fbf6ea">契約</text>` : ''}
+      ${d.boss && !won ? `<g transform="translate(18 -18)">${mon('crown', 18).replace('<svg', '<svg x="-9" y="-9"')}</g>` : ''}
+      <g transform="translate(${d.id === 'ebisu' ? -52 : d.id === 'roppongi' ? 54 : 0} ${d.id === 'ebisu' || d.id === 'roppongi' ? 8 : 38})"><rect x="-40" y="-10" width="80" height="20" rx="10" fill="${INK}"/><text y="4" text-anchor="middle" font-family="Zen Maru Gothic, sans-serif" font-weight="700" font-size="11" fill="#fbf6ea">${d.name}</text></g>
     </g>`;
   }).join('');
-  return `<div class="mapwrap">${base}<svg class="art mapover" viewBox="0 0 400 740" preserveAspectRatio="xMidYMid slice">
+  return `<div class="mapwrap">${base}<svg class="art mapover" viewBox="0 0 400 740" preserveAspectRatio="xMidYMid meet">
     <ellipse cx="${MC[0]}" cy="${MC[1]}" rx="${MR[0]}" ry="${MR[1]}" fill="none" stroke="${INK}" stroke-width="14"/>
     <ellipse cx="${MC[0]}" cy="${MC[1]}" rx="${MR[0]}" ry="${MR[1]}" fill="none" stroke="#9acd32" stroke-width="8.5"/>
     ${loop}
