@@ -343,11 +343,11 @@
         stamp('REAL', 'r miss'); SND.fx.wrong(); shake();
         await hitMe(L, 1.5, true);
         if (L.why) {
-          $('dock').innerHTML = '';
+          $('dock').innerHTML = G.watch ? '' : `<button class="btn big" id="whygo">Continue</button>`;
           await wait(700);
           $('bz').innerHTML = `<div class="why"><b>Why was that real?</b><p>${L.why}</p></div>`;
           bars();
-          await wait(2400);
+          await holdWhy();
           return;
         }
       } else if (v === 'real' && !L.real) {
@@ -370,6 +370,19 @@
       }
       if (L.fx === 'shield') { B.shield = true; SND.fx.block(); float(L.tag, 'warn', 'foe'); if (wrong) { B.cred -= 6; float('-6', 'bad', 'me'); } }
       if (L.fx === 'heal') { let h = Math.round(L.n * mult); if (prod === 'tanuki') h = Math.round(h / 2); B.face = Math.min(B.faceMax, B.face + h); float(L.tag + ' +' + h, 'warn', 'foe'); if (wrong) { B.cred -= 6; } }
+    }
+
+    function holdWhy() {
+      return new Promise(resolve => {
+        let done = false;
+        const finish = () => { if (done) return; done = true; onKey = null; resolve(); };
+        if (G.watch) { setTimeout(finish, 5000); return; }
+        const btn = document.getElementById('whygo');
+        if (btn) btn.onclick = finish;
+        const panel = $('bz');
+        panel.onclick = finish;
+        onKey = k => { if (k === 'enter' || k === ' ') finish(); };
+      });
     }
 
     function stamp(text, cls) {
