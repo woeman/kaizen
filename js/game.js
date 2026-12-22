@@ -188,7 +188,7 @@
       </div>
       <div class="prods ${ids.length > 3 ? 'many' : ''}">${ids.map((id, i) => {
         const p = PRODUCTS[id], fit = mood === p.type;
-        return `<button class="prod ${fit ? 'fit' : ''}" data-id="${id}"><span class="key">${i + 1}</span>${creature(id)}<b>${p.name}</b><small>${p.kind}</small>${fit ? `<span class="fitseal">Good fit</span>` : ''}</button>`;
+        return `<button class="prod ${fit ? 'fit' : ''}" data-id="${id}"><span class="key">${i + 1}</span>${creature(id)}<b>${p.name}</b><small>${p.kind}</small>${p.note ? `<small>${p.note}</small>` : ''}${fit ? `<span class="fitseal">Good fit</span>` : ''}</button>`;
       }).join('')}</div>
       <p class="hintline">${mood ? 'Match the mood for a stronger pitch.' : 'The mood changes every round.'}</p>`);
     const choose = id => { SND.fx.tap(); meishi(d, id); };
@@ -235,6 +235,7 @@
     const B = {
       d, prod, face: f.face, faceMax: f.face, cred: 100 + stampPower() * 10, credMax: 100 + stampPower() * 10,
       shield: false, combo: 0, round: 0, mood: d.mood === 'all' ? 'health' : d.mood, deck: deckFor(), used: [], over: false,
+      foxGuard: prod === 'fox',
     };
     screen('battle', `
       <div class="bgfull stage">${scene(d)}</div>
@@ -330,6 +331,7 @@
         stamp('REAL', 'r'); SND.fx.block(); anim(meEl, 'guard', 600);
         if (L.fx === 'hit') { const t = Math.round(n * 0.2); B.cred -= t; float('Blocked', 'good', 'me'); }
         else float(L.tag ? L.tag + ' · blocked' : 'Blocked', 'good', 'me');
+        if (prod === 'heron') { B.cred = Math.min(B.credMax, B.cred + 5); float('+5', 'good', 'me'); }
       } else if (v === 'waffle' && L.real) {
         stamp('REAL', 'r miss'); SND.fx.wrong(); shake();
         await hitMe(L, 1.5, true);
@@ -354,9 +356,12 @@
 
     async function hitMe(L, mult, wrong) {
       anim(foeEl, 'lunge', 500); await wait(220);
-      if (L.fx === 'hit') { const t = Math.round(L.n * mult); B.cred -= t; SND.fx.hurt(); anim(meEl, 'hurt'); float('-' + t, 'bad', 'me'); shake(); }
+      if (L.fx === 'hit') {
+        if (prod === 'fox' && B.foxGuard) { mult *= 0.5; B.foxGuard = false; float('Half hit', 'good', 'me'); }
+        const t = Math.round(L.n * mult); B.cred -= t; SND.fx.hurt(); anim(meEl, 'hurt'); float('-' + t, 'bad', 'me'); shake();
+      }
       if (L.fx === 'shield') { B.shield = true; SND.fx.block(); float(L.tag, 'warn', 'foe'); if (wrong) { B.cred -= 6; float('-6', 'bad', 'me'); } }
-      if (L.fx === 'heal') { const h = Math.round(L.n * mult); B.face = Math.min(B.faceMax, B.face + h); float(L.tag + ' +' + h, 'warn', 'foe'); if (wrong) { B.cred -= 6; } }
+      if (L.fx === 'heal') { let h = Math.round(L.n * mult); if (prod === 'tanuki') h = Math.round(h / 2); B.face = Math.min(B.faceMax, B.face + h); float(L.tag + ' +' + h, 'warn', 'foe'); if (wrong) { B.cred -= 6; } }
     }
 
     function stamp(text, cls) {

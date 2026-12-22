@@ -7,9 +7,9 @@ const PRODUCTS = {
   crane: { name: 'Crane Cover', kind: 'Cancer cover', type: 'health', move: 'Early detection', colour: '#c8373b' },
   turtle: { name: 'Turtle Care', kind: 'Nursing care', type: 'age', move: 'Steady hands', colour: '#3f7d5a' },
   koi: { name: 'Koi Annuity', kind: 'Yen annuity', type: 'rates', move: 'Rate leap', colour: '#e0782f' },
-  heron: { name: 'Heron Medical', kind: 'Hospital cash', type: 'health', move: 'Bedside cash', colour: '#4a6d8c' },
-  tanuki: { name: 'Tanuki Pension', kind: 'Workplace pension', type: 'age', move: 'Long service', colour: '#6b5344' },
-  fox: { name: 'Fox Endowment', kind: 'Savings policy', type: 'rates', move: 'Maturity credit', colour: '#c46a3a' },
+  heron: { name: 'Heron Medical', kind: 'Hospital cash', type: 'health', move: 'Bedside cash', colour: '#4a6d8c', note: 'Correct Real calls restore credibility.' },
+  tanuki: { name: 'Tanuki Pension', kind: 'Workplace pension', type: 'age', move: 'Long service', colour: '#6b5344', note: 'Rival healing is cut in half.' },
+  fox: { name: 'Fox Endowment', kind: 'Savings policy', type: 'rates', move: 'Maturity credit', colour: '#c46a3a', note: 'First missed threat deals half damage.' },
 };
 
 // Market moods (the "type" a district rewards).
