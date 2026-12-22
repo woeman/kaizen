@@ -235,7 +235,7 @@
     const B = {
       d, prod, face: f.face, faceMax: f.face, cred: 100 + stampPower() * 10, credMax: 100 + stampPower() * 10,
       shield: false, combo: 0, round: 0, mood: d.mood === 'all' ? 'health' : d.mood, deck: deckFor(), used: [], over: false,
-      foxGuard: prod === 'fox',
+      foxGuard: prod === 'fox', stall: false, doubleReal: false, soften: false, blocked: false, lastLine: null,
     };
     screen('battle', `
       <div class="bgfull stage">${scene(d)}</div>
@@ -324,6 +324,12 @@
 
     async function resolveCall(L, v) {
       const n = L.n || 0;
+      B.lastLine = L;
+      if (B.doubleReal && L.real) {
+        B.doubleReal = false;
+        if (v === 'real') { B.face -= n; float('-' + n, 'dmg', 'foe'); }
+        else L = Object.assign({}, L, { n: n * 2 });
+      }
       if (v === 'waffle' && !L.real) {
         const dmg = 9 + stampPower() * 2; B.face -= dmg;
         stamp('WAFFLE', 'w'); SND.fx.crumple(); SND.fx.right(); anim(foeEl, 'hit'); float('-' + dmg, 'dmg', 'foe');
@@ -331,6 +337,7 @@
         stamp('REAL', 'r'); SND.fx.block(); anim(meEl, 'guard', 600);
         if (L.fx === 'hit') { const t = Math.round(n * 0.2); B.cred -= t; float('Blocked', 'good', 'me'); }
         else float(L.tag ? L.tag + ' · blocked' : 'Blocked', 'good', 'me');
+        B.blocked = true;
         if (prod === 'heron') { B.cred = Math.min(B.credMax, B.cred + 5); float('+5', 'good', 'me'); }
       } else if (v === 'waffle' && L.real) {
         stamp('REAL', 'r miss'); SND.fx.wrong(); shake();
@@ -357,6 +364,7 @@
     async function hitMe(L, mult, wrong) {
       anim(foeEl, 'lunge', 500); await wait(220);
       if (L.fx === 'hit') {
+        if (B.soften) { mult *= 0.5; B.soften = false; float('Softened', 'good', 'me'); }
         if (prod === 'fox' && B.foxGuard) { mult *= 0.5; B.foxGuard = false; float('Half hit', 'good', 'me'); }
         const t = Math.round(L.n * mult); B.cred -= t; SND.fx.hurt(); anim(meEl, 'hurt'); float('-' + t, 'bad', 'me'); shake();
       }
@@ -381,6 +389,13 @@
     function cardDmg(id) {
       const c = CARDS[id];
       let dmg = c.dmg + (c.dmg > 8 ? stampPower() * 3 : 0);
+      if (c.highFace && B.face > B.faceMax * 0.5) dmg = c.highFace + stampPower() * 3;
+      if (c.lowFace && B.face <= B.faceMax * 0.4) dmg = c.lowFace + stampPower() * 3;
+      if (c.comeback) dmg = c.dmg + Math.round((1 - B.cred / B.credMax) * 22);
+      if (c.afterBlock && B.blocked) dmg += c.afterBlock;
+      if (c.shieldHit && B.shield) dmg = c.shieldHit;
+      if (c.copy && B.lastLine && B.lastLine.real) dmg = B.lastLine.n || c.dmg;
+      if (c.comboBoost && B.combo === 1) dmg += c.comboBoost;
       if (id === 'pitch' && PRODUCTS[prod].type === B.mood) dmg = Math.round(dmg * 1.6);
       if (c.buzz && B.combo === 2) dmg *= 3;
       if (B.shield && !c.breaks) dmg = Math.round(dmg * 0.4);
@@ -410,7 +425,17 @@
         onKey = k => { const n = +k; if (n >= 1 && n <= 3) play(n - 1); };
         if (G.watch) setTimeout(() => {
           let best = 0, bv = -1;
-          hand.forEach((id, i) => { let v = cardDmg(id); if (CARDS[id].cost && B.cred < 25) v -= 30; if (CARDS[id].heal && B.cred < 50) v += 20; if (v > bv) { bv = v; best = i; } });
+          hand.forEach((id, i) => {
+            const c = CARDS[id];
+            let v = cardDmg(id);
+            if (c.cost && B.cred < 25) v -= 30;
+            if (c.heal && B.cred < 50) v += 20;
+            if (c.stall && B.cred < 40) v += 16;
+            if (c.soften && B.cred < 45) v += 12;
+            if (c.breaks && B.shield) v += 18;
+            if (c.doubleReal) v -= 4;
+            if (v > bv) { bv = v; best = i; }
+          });
           ghost(app.querySelector(`.hcard[data-i="${best}"]`)); setTimeout(() => play(best), 300);
         }, 1100 + Math.random() * 600);
       });
@@ -428,6 +453,10 @@
       if (c.buzz) B.combo = bingo ? 0 : B.combo + 1; else B.combo = 0;
       if (c.cost) { B.cred -= c.cost; float('−' + c.cost, 'bad', 'me'); }
       if (c.heal) { B.cred = Math.min(B.credMax, B.cred + c.heal); float('+' + c.heal, 'good', 'me'); }
+      if (c.stall) { B.stall = true; float('Stalled', 'good', 'foe'); }
+      if (c.doubleReal) { B.doubleReal = true; float('Next real x2', 'warn', 'foe'); }
+      if (c.soften) { B.soften = true; float('Next hit halved', 'good', 'me'); }
+      B.blocked = false;
       anim(meEl, 'attack', 600); await wait(260);
       if (bingo) { SND.fx.bingo(); stamp('BINGO', 'bingo'); } else SND.fx.hit();
       B.face -= dmg; anim(foeEl, 'hit'); float('-' + dmg, 'dmg big', 'foe'); if (dmg >= 25) shake();
@@ -441,6 +470,7 @@
         B.round++;
         if (d.mood === 'all') { B.mood = ['health', 'age', 'rates'][(B.round - 1) % 3]; bars(); anim($('mood'), 'pop', 500); }
         for (let i = 0; i < d.flurry; i++) {
+          if (B.stall) { B.stall = false; float('No line', 'good', 'foe'); await wait(500); continue; }
           const L = nextLine(), first = !G.seenHint;
           const v = await askCall(L, first);
           if (first) { G.seenHint = true; save(); }
