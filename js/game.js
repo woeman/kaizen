@@ -123,7 +123,7 @@
   function intro() {
     petals(false);
     screen('intro', `
-      <div class="introart">${scene(DISTRICTS[3])}</div>
+      <div class="introart">${scene(DISTRICTS.find(d => d.boss) || DISTRICTS[DISTRICTS.length - 1])}</div>
       <div class="sheet">
         <p class="kicker">Tokyo · Day one</p>
         <h2>You run <em>Great Plains Mutual</em> Japan.</h2>
@@ -158,8 +158,8 @@
   // ================= MAP =================
   function map() {
     petals(true); SND.music('calm');
-    if (G.won.length >= DISTRICTS.length) return ending();
-    const next = DISTRICTS[G.won.length];
+    const next = DISTRICTS.find(d => !G.won.includes(d.id));
+    if (!next) return ending();
     screen('map', `
       <div class="maphead">
         <div><span class="lab">Market share</span><b class="share">${fmt(G.share)}%</b></div>

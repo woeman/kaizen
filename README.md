@@ -6,7 +6,7 @@ Everything in it is made up: the companies, the people and every number.
 
 ## How it plays
 
-- **Map:** four stops on the Yamanote line: Shibuya, Sugamo, Shinagawa and Marunouchi (the boss).
+- **Map:** ten stops on the Yamanote line: Shibuya, Sugamo, Shinagawa, Ueno, Ikebukuro, Akihabara, Ebisu, Shinjuku, Roppongi and Marunouchi (the boss).
 - **Partner or alone:** hire Tanaka-san (two strong extra cards, but he takes 30% of every win) or go alone (weaker at first, but each win earns a licence stamp that makes every card stronger).
 - **Pick a product:** your products are your creatures. Crane Cover (cancer cover) suits worried young workers, Turtle Care (nursing care) suits an ageing town, Koi Annuity (yen annuity) suits rising rates. A good fit hits harder. The boss changes mood every round.
 - **Their turn:** the consultant throws jargon. Swipe the bubble left for **Waffle** or right for **Real**, or tap the buttons. Call waffle right and they lose face. Wave away a real threat and you take a big hit.

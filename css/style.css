@@ -143,7 +143,7 @@ h2 em, .wants em { font-style: normal; color: var(--verm); }
 .stop.next { cursor: pointer; }
 .stop .ring { animation: ring 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes ring { 0% { transform: scale(.75); opacity: 1; } 100% { transform: scale(1.35); opacity: 0; } }
-.mapgo { position: absolute; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 5; white-space: nowrap; }
+.mapgo { position: absolute; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 5; white-space: nowrap; max-width: calc(100% - 24px); font-size: clamp(15px, 4.4vw, 20px); padding: 0 16px; }
 .mapgo:active { transform: translate(-50%, 4px); }
 
 /* --- Pick product --- */
