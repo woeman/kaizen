@@ -7,6 +7,9 @@ const PRODUCTS = {
   crane: { name: 'Crane Cover', kind: 'Cancer cover', type: 'health', move: 'Early detection', colour: '#c8373b' },
   turtle: { name: 'Turtle Care', kind: 'Nursing care', type: 'age', move: 'Steady hands', colour: '#3f7d5a' },
   koi: { name: 'Koi Annuity', kind: 'Yen annuity', type: 'rates', move: 'Rate leap', colour: '#e0782f' },
+  heron: { name: 'Heron Medical', kind: 'Hospital cash', type: 'health', move: 'Bedside cash', colour: '#4a6d8c' },
+  tanuki: { name: 'Tanuki Pension', kind: 'Workplace pension', type: 'age', move: 'Long service', colour: '#6b5344' },
+  fox: { name: 'Fox Endowment', kind: 'Savings policy', type: 'rates', move: 'Maturity credit', colour: '#c46a3a' },
 };
 
 // Market moods (the "type" a district rewards).
@@ -344,6 +347,16 @@ const CARDS = {
   best: { name: 'Best-in-class', icon: 'buzz', dmg: 10, cost: 5, buzz: true },
   fruit: { name: 'Low-hanging fruit', icon: 'buzz', dmg: 10, cost: 5, buzz: true },
   base: { name: 'Touch base', icon: 'buzz', dmg: 10, cost: 5, buzz: true },
+  lossratio: { name: 'Loss ratio', icon: 'yen', dmg: 16 },
+  fastclaim: { name: 'Fast claims', icon: 'scroll', dmg: 12, heal: 8 },
+  actuary: { name: 'Actuarial note', icon: 'scroll', dmg: 8, breaks: true },
+  branch: { name: 'Branch visit', icon: 'mouth', dmg: 15 },
+  reinsure: { name: 'Reinsurance', icon: 'shield', dmg: 14, breaks: true },
+  onepager: { name: 'One-pager', icon: 'mouth', dmg: 5, heal: 16 },
+  deepdive: { name: 'Deep dive', icon: 'buzz', dmg: 10, cost: 5, buzz: true },
+  synergy: { name: 'Synergy', icon: 'buzz', dmg: 10, cost: 5, buzz: true },
+  bandwidth: { name: 'Bandwidth', icon: 'buzz', dmg: 10, cost: 5, buzz: true },
+  takeaway: { name: 'Key takeaway', icon: 'buzz', dmg: 10, cost: 5, buzz: true },
   // Partner cards (Tanaka-san).
   golf: { name: "Tanaka's golf day", icon: 'golf', dmg: 30, partner: true },
   ties: { name: 'Old school ties', icon: 'ties', dmg: 20, breaks: true, partner: true },
@@ -351,6 +364,6 @@ const CARDS = {
   licence: { name: 'Own licence', icon: 'stamp', dmg: 26, solo: true },
 };
 
-const BASE_DECK = ['pitch', 'pitch', 'undercut', 'bundle', 'regulator', 'plain', 'circle', 'needle', 'best', 'fruit', 'base'];
+const BASE_DECK = ['pitch', 'pitch', 'undercut', 'bundle', 'regulator', 'plain', 'circle', 'needle', 'best', 'fruit', 'base', 'lossratio', 'fastclaim', 'actuary', 'branch', 'reinsure', 'onepager', 'deepdive', 'synergy', 'bandwidth', 'takeaway'];
 
 const PARTNER = { name: 'Tanaka-san', cut: 0.3 };

@@ -186,14 +186,14 @@
         <p class="kicker">${d.jp} ${d.name}</p>
         <h2>${mood ? `${icon(MOODS[mood].icon, 34)} ${MOODS[mood].short}` : `${icon('pulse', 30)}${icon('cane', 30)}${icon('arrow', 30)} Everything`}</h2>
       </div>
-      <div class="prods">${ids.map((id, i) => {
+      <div class="prods ${ids.length > 3 ? 'many' : ''}">${ids.map((id, i) => {
         const p = PRODUCTS[id], fit = mood === p.type;
         return `<button class="prod ${fit ? 'fit' : ''}" data-id="${id}"><span class="key">${i + 1}</span>${creature(id)}<b>${p.name}</b><small>${p.kind}</small>${fit ? `<span class="fitseal">Good fit</span>` : ''}</button>`;
       }).join('')}</div>
       <p class="hintline">${mood ? 'Match the mood for a stronger pitch.' : 'The mood changes every round.'}</p>`);
     const choose = id => { SND.fx.tap(); meishi(d, id); };
     app.querySelectorAll('.prod').forEach(b => b.onclick = () => choose(b.dataset.id));
-    onKey = k => { const n = +k; if (n >= 1 && n <= 3) choose(ids[n - 1]); };
+    onKey = k => { const n = +k; if (n >= 1 && n <= ids.length) choose(ids[n - 1]); };
     if (G.watch) setTimeout(() => {
       const id = mood ? ids.find(i => PRODUCTS[i].type === mood) : pick(ids);
       ghost(app.querySelector(`.prod[data-id=${id}]`)); setTimeout(() => choose(id), 400);
@@ -360,7 +360,7 @@
       while (hand.length < 3 && pool.length) { const i = Math.random() * pool.length | 0; const c = pool.splice(i, 1)[0]; if (!hand.includes(c)) hand.push(c); }
       if (hand.every(c => CARDS[c].buzz)) hand[0] = 'pitch';
       // A third buzzword in a row would be bingo: offer one if the combo is live.
-      if (B.combo === 2 && !hand.some(c => CARDS[c].buzz)) hand[2] = pick(['circle', 'needle', 'best', 'fruit', 'base']);
+      if (B.combo === 2 && !hand.some(c => CARDS[c].buzz)) hand[2] = pick(Object.keys(CARDS).filter(id => CARDS[id].buzz));
       return hand;
     }
     function cardDmg(id) {

@@ -151,6 +151,11 @@ h2 em, .wants em { font-style: normal; color: var(--verm); }
 .pickhead { text-align: center; }
 .pickhead h2 { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 28px; }
 .prods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.prods.many { gap: 8px; }
+.prods.many .prod { padding: 6px 3px 8px; }
+.prods.many .prod b { font-size: 13px; }
+.prods.many .prod small { font-size: 10px; }
+.prods.many .prod svg.creature { max-height: 72px; }
 .prod { position: relative; display: flex; flex-direction: column; align-items: center; padding: 8px 4px 12px; background: var(--paper2);
   border: 3px solid var(--ink); border-radius: 12px; box-shadow: 0 5px 0 var(--ink); }
 .prod svg.creature { width: 100%; aspect-ratio: 1; animation: bob 3s ease-in-out infinite; }

@@ -244,6 +244,39 @@ function creature(id) {
       <path d="M40 150 C40 90 160 86 164 150 Z" fill="#3f7d5a" ${S}/>
       <path d="M66 148 L74 118 L102 108 L128 118 L138 148 M74 118 L102 128 L128 118 M102 128 L102 148 M52 136 L74 118 M150 136 L128 118" fill="none" stroke="${INK}" stroke-width="2.4"/>
       <path d="M38 150 H166" stroke="${INK}" stroke-width="3"/><path d="M42 150 Q102 164 162 150" fill="#d8c48a" ${S2}/>`;
+    if (id === 'heron') body = `
+      <path d="M70 150 L62 188 M88 150 L96 188" stroke="${INK}" stroke-width="3"/>
+      <ellipse cx="86" cy="128" rx="40" ry="24" fill="#dfe7ee" ${S}/>
+      <path class="wing" d="M70 118 C62 78 96 42 140 36 C128 58 132 70 118 82 C132 86 122 102 112 108 C116 118 102 124 92 128 Z" fill="#c5d4e0" ${S}/>
+      <path d="M118 82 C128 86 120 100 110 108" fill="none" stroke="${INK}" stroke-width="2"/>
+      <path d="M118 118 C150 108 158 78 168 62" fill="none" stroke="${INK}" stroke-width="8"/>
+      <path d="M118 118 C150 108 158 78 168 62" fill="none" stroke="#dfe7ee" stroke-width="3.4"/>
+      <circle cx="172" cy="58" r="9" fill="#dfe7ee" ${S}/>
+      <path d="M164 50 L178 46 L176 56 Z" fill="#e0a43a" ${S2}/>
+      <path d="M180 58 L204 62 L180 64 Z" fill="#7a6a3a" ${S2}/><circle cx="174" cy="57" r="2" fill="${INK}"/>
+      <path d="M168 48 Q176 28 188 40" fill="none" stroke="${INK}" stroke-width="2.4"/>`;
+    if (id === 'tanuki') body = `
+      <ellipse cx="96" cy="168" rx="18" ry="10" fill="#8a6a52" ${S}/><ellipse cx="138" cy="168" rx="16" ry="10" fill="#8a6a52" ${S}/>
+      <ellipse cx="112" cy="128" rx="52" ry="38" fill="#8a6a52" ${S}/>
+      <ellipse cx="112" cy="138" rx="28" ry="20" fill="#e8d3b0" ${S2}/>
+      <path d="M70 108 L58 78 L86 96 Z" fill="#8a6a52" ${S}/><path d="M154 108 L168 78 L140 96 Z" fill="#8a6a52" ${S}/>
+      <path d="M64 86 L58 78 L72 90 Z" fill="#c8373b"/><path d="M162 86 L168 78 L154 90 Z" fill="#c8373b"/>
+      <ellipse cx="96" cy="118" rx="10" ry="8" fill="#2a221c"/><ellipse cx="128" cy="118" rx="10" ry="8" fill="#2a221c"/>
+      <circle cx="98" cy="118" r="2.4" fill="#fbf6ea"/><circle cx="130" cy="118" r="2.4" fill="#fbf6ea"/>
+      <ellipse cx="112" cy="136" rx="7" ry="5" fill="#2a221c" ${S2}/>
+      <path d="M104 146 q8 6 16 0" fill="none" stroke="${INK}" stroke-width="2"/>
+      <path d="M160 140 C188 132 196 156 176 164 C168 150 164 146 160 140Z" fill="#6b5344" ${S}/>`;
+    if (id === 'fox') body = `
+      <path d="M58 150 L50 186 M78 152 L86 188" stroke="${INK}" stroke-width="3"/>
+      <ellipse cx="78" cy="132" rx="36" ry="22" fill="#e0782f" ${S}/>
+      <path d="M48 128 C20 120 8 148 28 160 C40 146 46 138 52 132Z" fill="#e0782f" ${S}/>
+      <path d="M28 160 C18 168 22 176 34 170" fill="#fbf6ea" ${S2}/>
+      <path d="M96 118 L88 78 L118 104 Z" fill="#e0782f" ${S}/><path d="M128 116 L150 74 L138 112 Z" fill="#e0782f" ${S}/>
+      <path d="M94 86 L90 80 L104 98 Z" fill="#fbf6ea"/><path d="M142 84 L148 76 L136 98 Z" fill="#fbf6ea"/>
+      <circle cx="108" cy="124" r="3" fill="${INK}"/><circle cx="128" cy="122" r="3" fill="${INK}"/>
+      <path d="M118 132 L112 142 L128 140 Z" fill="#2a221c" ${S2}/>
+      <path d="M112 148 q10 6 20 0" fill="none" stroke="${INK}" stroke-width="2"/>
+      <path d="M70 140 Q78 150 70 156" fill="#fbf6ea"/>`;
     if (id === 'koi') body = `
       <path d="M10 178 q20 -14 40 0 q20 14 40 0 q20 -14 40 0 q20 14 40 0" fill="none" stroke="#5f8cc0" stroke-width="5"/>
       ${[30, 60, 150].map(x => `<circle cx="${x}" cy="164" r="5" fill="#fbf6ea" ${S2}/>`).join('')}
