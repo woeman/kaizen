@@ -226,12 +226,14 @@
     else for (let i = 0; i < Math.min(G.stamps, 3); i++) deck.push('licence');
     return deck;
   }
+  // Solo stamps still count up, but battle power stops rising after three so later districts stay harder.
+  const stampPower = () => G.partner ? 0 : Math.min(G.stamps, 3);
 
   function battle(d, prod) {
     SND.music(d.boss ? 'boss' : 'battle');
     const f = d.foe, P = PRODUCTS[prod];
     const B = {
-      d, prod, face: f.face, faceMax: f.face, cred: 100 + G.stamps * 10, credMax: 100 + G.stamps * 10,
+      d, prod, face: f.face, faceMax: f.face, cred: 100 + stampPower() * 10, credMax: 100 + stampPower() * 10,
       shield: false, combo: 0, round: 0, mood: d.mood === 'all' ? 'health' : d.mood, deck: deckFor(), used: [], over: false,
     };
     screen('battle', `
@@ -322,7 +324,7 @@
     async function resolveCall(L, v) {
       const n = L.n || 0;
       if (v === 'waffle' && !L.real) {
-        const dmg = 9 + G.stamps * 2; B.face -= dmg;
+        const dmg = 9 + stampPower() * 2; B.face -= dmg;
         stamp('WAFFLE', 'w'); SND.fx.crumple(); SND.fx.right(); anim(foeEl, 'hit'); float('-' + dmg, 'dmg', 'foe');
       } else if (v === 'real' && L.real) {
         stamp('REAL', 'r'); SND.fx.block(); anim(meEl, 'guard', 600);
@@ -332,9 +334,11 @@
         stamp('REAL', 'r miss'); SND.fx.wrong(); shake();
         await hitMe(L, 1.5, true);
         if (L.why) {
+          $('dock').innerHTML = '';
+          await wait(700);
           $('bz').innerHTML = `<div class="why"><b>Why was that real?</b><p>${L.why}</p></div>`;
           bars();
-          await wait(2200);
+          await wait(2400);
           return;
         }
       } else if (v === 'real' && !L.real) {
@@ -371,7 +375,7 @@
     }
     function cardDmg(id) {
       const c = CARDS[id];
-      let dmg = c.dmg + (c.dmg > 8 ? G.stamps * 3 : 0);
+      let dmg = c.dmg + (c.dmg > 8 ? stampPower() * 3 : 0);
       if (id === 'pitch' && PRODUCTS[prod].type === B.mood) dmg = Math.round(dmg * 1.6);
       if (c.buzz && B.combo === 2) dmg *= 3;
       if (B.shield && !c.breaks) dmg = Math.round(dmg * 0.4);

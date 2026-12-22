@@ -54,12 +54,12 @@ const DISTRICTS = [
     },
   },
   {
-    id: 'sugamo', name: 'Sugamo', jp: '巣鴨', mood: 'age', share: 5, pace: 3200, flurry: 2,
+    id: 'sugamo', name: 'Sugamo', jp: '巣鴨', mood: 'age', share: 5, pace: 3320, flurry: 2,
     palette: { sky1: '#5a3d5c', sky2: '#f2c79a', ground: '#6b4a3a', accent: '#b83a3a' },
     foe: {
       name: 'Haruka Endō', title: 'Manager', firm: 'Kurogane Life', mon: 'diamond',
       hair: 'bob', suit: '#3a3340', tie: '#7fb2a8', prop: 'fan', skin: '#f3d6ba',
-      face: 90, hello: 'We centre the silver journey.', bye: "Let's take this offline.",
+      face: 84, hello: 'We centre the silver journey.', bye: "Let's take this offline.",
       waffle: [
         'Longevity is a mindset.',
         "Let's age-proof the paradigm.",
@@ -85,12 +85,12 @@ const DISTRICTS = [
     },
   },
   {
-    id: 'shinagawa', name: 'Shinagawa', jp: '品川', mood: 'rates', share: 7, pace: 3000, flurry: 2,
+    id: 'shinagawa', name: 'Shinagawa', jp: '品川', mood: 'rates', share: 6, pace: 3240, flurry: 2,
     palette: { sky1: '#1f4a5a', sky2: '#d9d0a8', ground: '#27414a', accent: '#c94f2e' },
     foe: {
       name: 'Daisuke Kuroda', title: 'Partner', firm: 'Sanbō Advisory', mon: 'three',
       hair: 'topknot', suit: '#22303a', tie: '#c8373b', prop: 'case', skin: '#eccaa8',
-      face: 115, hello: 'Rates are a narrative.', bye: 'I will revert. Eventually.',
+      face: 98, hello: 'Rates are a narrative.', bye: 'I will revert. Eventually.',
       waffle: [
         "Let's de-risk the risk.",
         'Our yield is purpose-driven.',
@@ -116,12 +116,12 @@ const DISTRICTS = [
     },
   },
   {
-    id: 'ueno', name: 'Ueno', jp: '上野', mood: 'age', share: 8, pace: 2960, flurry: 2,
+    id: 'ueno', name: 'Ueno', jp: '上野', mood: 'age', share: 7, pace: 3160, flurry: 2,
     palette: { sky1: '#3d4a38', sky2: '#e6c89a', ground: '#4a4034', accent: '#b85a32' },
     foe: {
       name: 'Chiyo Mabuchi', title: 'Process Manager', firm: 'Sumida Lane Partners', mon: 'wave',
       hair: 'bun', suit: '#3a3f4a', tie: '#c4a46a', prop: 'fan', skin: '#f0d0b4',
-      face: 120, hello: "Let's park a process thought.", bye: "I'll send the minutes. Later.",
+      face: 112, hello: "Let's park a process thought.", bye: "I'll send the minutes. Later.",
       waffle: [
         "Let's age the process, not the plan.",
         'Seniority is a journey map.',
@@ -147,12 +147,12 @@ const DISTRICTS = [
     },
   },
   {
-    id: 'ikebukuro', name: 'Ikebukuro', jp: '池袋', mood: 'health', share: 8, pace: 2920, flurry: 2,
+    id: 'ikebukuro', name: 'Ikebukuro', jp: '池袋', mood: 'health', share: 8, pace: 3080, flurry: 2,
     palette: { sky1: '#2a3f62', sky2: '#efc09a', ground: '#2e3c52', accent: '#d24b3c' },
     foe: {
       name: 'Ryo Takamine', title: 'Associate', firm: 'North Loop Advisory', mon: 'three',
       hair: 'topknot', suit: '#24344e', tie: '#e0a43a', prop: 'pointer', skin: '#ecc9a6',
-      face: 128, hello: 'Let me stand up a quick thought.', bye: "I'll action the action items.",
+      face: 126, hello: 'Let me stand up a quick thought.', bye: "I'll action the action items.",
       waffle: [
         "Let's stand up a tiger team.",
         'The funnel wants a narrative.',
@@ -178,12 +178,12 @@ const DISTRICTS = [
     },
   },
   {
-    id: 'akihabara', name: 'Akihabara', jp: '秋葉原', mood: 'health', share: 9, pace: 2880, flurry: 2,
+    id: 'akihabara', name: 'Akihabara', jp: '秋葉原', mood: 'health', share: 9, pace: 3000, flurry: 3,
     palette: { sky1: '#1e3558', sky2: '#d7c48a', ground: '#24344a', accent: '#3f8f7a' },
     foe: {
       name: 'Mei Kisaragi', title: 'Senior Associate', firm: 'Trace Metric', mon: 'diamond',
       hair: 'bob', suit: '#2c3348', tie: '#7fb2a8', prop: 'pointer', skin: '#f3d6ba',
-      face: 136, hello: 'The dashboard has a feeling.', bye: "I'll ping the readout. Maybe.",
+      face: 140, hello: 'The dashboard has a feeling.', bye: "I'll ping the readout. Maybe.",
       waffle: [
         'The dashboard is the customer.',
         "Let's A/B test the A/B test.",
@@ -209,12 +209,12 @@ const DISTRICTS = [
     },
   },
   {
-    id: 'ebisu', name: 'Ebisu', jp: '恵比寿', mood: 'rates', share: 9, pace: 2840, flurry: 3,
+    id: 'ebisu', name: 'Ebisu', jp: '恵比寿', mood: 'rates', share: 10, pace: 2920, flurry: 3,
     palette: { sky1: '#2c3a48', sky2: '#e2c4a0', ground: '#314048', accent: '#c46a3a' },
     foe: {
       name: 'Toma Shiraishi', title: 'Partner', firm: 'Garden Gate Capital', mon: 'three',
       hair: 'topknot', suit: '#1f2c36', tie: '#c8373b', prop: 'case', skin: '#e8c4a4',
-      face: 144, hello: "Let's socialise the commercials.", bye: 'The close can wait. I cannot.',
+      face: 154, hello: "Let's socialise the commercials.", bye: 'The close can wait. I cannot.',
       waffle: [
         'The term sheet wants alignment.',
         "We're long duration on the vibe.",
@@ -240,12 +240,12 @@ const DISTRICTS = [
     },
   },
   {
-    id: 'shinjuku', name: 'Shinjuku', jp: '新宿', mood: 'health', share: 10, pace: 2820, flurry: 3,
+    id: 'shinjuku', name: 'Shinjuku', jp: '新宿', mood: 'health', share: 11, pace: 2860, flurry: 3,
     palette: { sky1: '#243056', sky2: '#f0b888', ground: '#2a3148', accent: '#d6463e' },
     foe: {
       name: 'Aya Morishita', title: 'Director', firm: 'West Mouth Partners', mon: 'wave',
       hair: 'bob', suit: '#2a3044', tie: '#d4a23c', prop: 'fan', skin: '#f1d3b3',
-      face: 150, hello: "We're in back-to-backs already.", bye: "I'll follow up on the follow-up.",
+      face: 168, hello: "We're in back-to-backs already.", bye: "I'll follow up on the follow-up.",
       waffle: [
         "Let's take the pre-meet offline.",
         'Back-to-backs about back-to-backs.',
@@ -271,12 +271,12 @@ const DISTRICTS = [
     },
   },
   {
-    id: 'roppongi', name: 'Roppongi', jp: '六本木', mood: 'rates', share: 10, pace: 2780, flurry: 3,
+    id: 'roppongi', name: 'Roppongi', jp: '六本木', mood: 'rates', share: 12, pace: 2800, flurry: 3,
     palette: { sky1: '#2a2240', sky2: '#e8a878', ground: '#322838', accent: '#d4a23c' },
     foe: {
       name: 'Jun Kanda', title: 'Principal', firm: 'Hill Street Advisory', mon: 'diamond',
       hair: 'bun', suit: '#221c2c', tie: '#e0a43a', prop: 'case', skin: '#efc9a8',
-      face: 156, hello: "Let's keep the options optional.", bye: 'Soft commits only. As always.',
+      face: 182, hello: "Let's keep the options optional.", bye: 'Soft commits only. As always.',
       waffle: [
         "Let's keep our options optional.",
         'Dry powder is a mindset.',
@@ -302,12 +302,12 @@ const DISTRICTS = [
     },
   },
   {
-    id: 'tokyo', name: 'Marunouchi', jp: '東京', mood: 'all', share: 12, pace: 2700, flurry: 3, boss: true,
+    id: 'tokyo', name: 'Marunouchi', jp: '東京', mood: 'all', share: 14, pace: 2680, flurry: 3, boss: true,
     palette: { sky1: '#2a1f3d', sky2: '#e8a77a', ground: '#3b2a2a', accent: '#d4a23c' },
     foe: {
       name: 'Kenzō Gōda', title: 'Senior Executive Advisor', firm: 'Kurogane Holdings', mon: 'crown',
       hair: 'grey', suit: '#1b1b24', tie: '#d4a23c', prop: 'katana', skin: '#ecc9a6',
-      face: 160, hello: 'Consensus is my core competency.', bye: 'The committee will… consider you.',
+      face: 200, hello: 'Consensus is my core competency.', bye: 'The committee will… consider you.',
       waffle: [
         "Let's take this offline. Forever.",
         "We'll form a committee on committees.",

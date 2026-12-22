@@ -133,8 +133,8 @@ h2 em, .wants em { font-style: normal; color: var(--verm); }
 /* --- Map --- */
 .map { background: var(--paper); }
 .mapwrap { position: absolute; inset: 0; }
-.mapwrap .art { position: absolute; inset: -20px; width: calc(100% + 40px); height: calc(100% + 40px); transition: transform .3s; }
-.maphead { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 72px; z-index: 5; display: flex; justify-content: space-between; align-items: center;
+.mapwrap .art { position: absolute; inset: 56px 0 78px; width: 100%; height: calc(100% - 134px); transition: transform .3s; object-fit: contain; }
+.maphead { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 68px; z-index: 5; display: flex; justify-content: space-between; align-items: center;
   background: var(--paper2); border: 3px solid var(--ink); border-radius: 14px; padding: 8px 12px; box-shadow: 0 4px 0 var(--ink); }
 .maphead .lab { display: block; font-size: 12px; font-weight: 700; }
 .maphead .share { font: 800 30px/1 var(--mincho); color: var(--verm); }

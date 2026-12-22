@@ -418,12 +418,12 @@ function hanko(text, size = 120, col = VERM) {
 }
 
 // ------- The map: the Yamanote line loop over Tokyo (Fuji to the south-west, the bay to the south-east) ---------
-const MAP_POS = { sugamo: -100, ikebukuro: -132, shinjuku: 186, shibuya: 154, ebisu: 122, shinagawa: 92, roppongi: 42, tokyo: 6, akihabara: -28, ueno: -58 };
+const MAP_POS = { sugamo: -108, ikebukuro: -142, shinjuku: 188, shibuya: 156, ebisu: 128, shinagawa: 96, roppongi: 50, tokyo: 14, akihabara: -24, ueno: -64 };
 const MC = [200, 360], MR = [125, 225];
 function mapXY(deg) { const a = deg * Math.PI / 180; return [MC[0] + Math.cos(a) * MR[0], MC[1] + Math.sin(a) * MR[1]]; }
 
 function mapArt(state) {
-  const base = slot('map', () => `<svg class="art" viewBox="0 0 400 740" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  const base = slot('map', () => `<svg class="art" viewBox="0 0 400 740" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <rect width="400" height="740" fill="#efe0bd"/><rect width="400" height="740" fill="url(#asanoha)" opacity=".6"/>
       <rect width="400" height="70" fill="url(#topband)" opacity=".5"/>
       <path d="M260 0 C250 60 300 120 290 200 C284 250 330 300 400 320" fill="none" stroke="#5f8cc0" stroke-width="9" opacity=".45"/>
@@ -444,10 +444,10 @@ function mapArt(state) {
       <text y="${won ? 1 : 5}" text-anchor="middle" font-family="Shippori Mincho B1, serif" font-weight="800" font-size="${d.jp.length > 2 ? 11 : 15}" fill="${won ? '#fbf6ea' : locked ? '#8a826e' : INK}">${d.jp}</text>
       ${won ? `<text y="15" text-anchor="middle" font-family="Shippori Mincho B1, serif" font-weight="800" font-size="9" fill="#fbf6ea">契約</text>` : ''}
       ${d.boss && !won ? `<g transform="translate(18 -18)">${mon('crown', 18).replace('<svg', '<svg x="-9" y="-9"')}</g>` : ''}
-      <g transform="translate(0 38)"><rect x="-40" y="-10" width="80" height="20" rx="10" fill="${INK}"/><text y="4" text-anchor="middle" font-family="Zen Maru Gothic, sans-serif" font-weight="700" font-size="11" fill="#fbf6ea">${d.name}</text></g>
+      <g transform="translate(${d.id === 'ebisu' ? -52 : d.id === 'roppongi' ? 54 : 0} ${d.id === 'ebisu' || d.id === 'roppongi' ? 8 : 38})"><rect x="-40" y="-10" width="80" height="20" rx="10" fill="${INK}"/><text y="4" text-anchor="middle" font-family="Zen Maru Gothic, sans-serif" font-weight="700" font-size="11" fill="#fbf6ea">${d.name}</text></g>
     </g>`;
   }).join('');
-  return `<div class="mapwrap">${base}<svg class="art mapover" viewBox="0 0 400 740" preserveAspectRatio="xMidYMid slice">
+  return `<div class="mapwrap">${base}<svg class="art mapover" viewBox="0 0 400 740" preserveAspectRatio="xMidYMid meet">
     <ellipse cx="${MC[0]}" cy="${MC[1]}" rx="${MR[0]}" ry="${MR[1]}" fill="none" stroke="${INK}" stroke-width="14"/>
     <ellipse cx="${MC[0]}" cy="${MC[1]}" rx="${MR[0]}" ry="${MR[1]}" fill="none" stroke="#9acd32" stroke-width="8.5"/>
     ${loop}
