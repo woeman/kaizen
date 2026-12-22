@@ -331,6 +331,12 @@
       } else if (v === 'waffle' && L.real) {
         stamp('REAL', 'r miss'); SND.fx.wrong(); shake();
         await hitMe(L, 1.5, true);
+        if (L.why) {
+          $('bz').innerHTML = `<div class="why"><b>Why was that real?</b><p>${L.why}</p></div>`;
+          bars();
+          await wait(2200);
+          return;
+        }
       } else if (v === 'real' && !L.real) {
         stamp('WAFFLE', 'w miss'); SND.fx.wrong(); B.cred -= 6; float('Nodded along', 'bad', 'me'); anim(meEl, 'hurt');
       } else {

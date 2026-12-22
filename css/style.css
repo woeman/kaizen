@@ -241,6 +241,10 @@ h2 em, .wants em { font-style: normal; color: var(--verm); }
 .bubble[data-lean=w] { background: #f6e2c4; } .bubble[data-lean=r] { background: #dfe8f3; }
 .bubble.goL { animation: goL .45s forwards; } .bubble.goR { animation: goR .45s forwards; } .bubble.fade { animation: fadeout .4s forwards; }
 .bubble.bye { cursor: default; } .bubble.bye p { font-size: 22px; }
+.why { pointer-events: none; width: min(92%, 400px); background: var(--paper2); border: 3px solid var(--ink); border-radius: 14px;
+  padding: 10px 12px 12px; text-align: left; box-shadow: 0 5px 0 var(--ink); }
+.why b { display: block; font: 900 13px var(--round); color: var(--verm); }
+.why p { margin: 4px 0 0; font: 700 15px/1.3 var(--round); }
 @keyframes popin { from { transform: scale(.4) rotate(-6deg); opacity: 0; } }
 @keyframes goL { to { transform: translateX(-130%) rotate(-24deg) scale(.6); opacity: 0; } }
 @keyframes goR { to { transform: translateX(130%) rotate(18deg); opacity: 0; } }
