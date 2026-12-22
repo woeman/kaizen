@@ -110,7 +110,7 @@ const DISTRICTS = [
         { t: 'We guarantee 1.2% for ten years.', fx: 'hit', n: 18, why: "A locked interest rate is a clear offer against a floating annuity." },
         { t: 'We bundle annuities with home loans.', fx: 'hit', n: 18, why: "Tying an annuity to a mortgage puts their product in the loan sale." },
         { t: 'Your yen hedge costs you 2%.', fx: 'hit', n: 20, why: "Hedge costs cut the net return you can offer on a yen product." },
-        { t: 'Payroll buys our annuity each month.', fx: 'hit', n: 19, why: "Salary deduction makes their annuity the default monthly purchase." },
+        { t: 'No surrender charge after year three.', fx: 'hit', n: 19, why: "A lower surrender charge makes it cheaper to leave their policy later." },
         { t: 'Our lapse rate is under 3%.', fx: 'heal', n: 16, tag: 'Sticky book', why: "A low lapse rate means few of their customers leave for a rival." },
       ],
     },
@@ -139,7 +139,7 @@ const DISTRICTS = [
       real: [
         { t: 'Our office sits next to the clinic.', fx: 'hit', n: 16, why: "A desk beside the clinic meets patients before they shop around." },
         { t: 'We already hold her care policy.', fx: 'shield', n: 0, tag: 'In force', why: "An in-force policy is hard to displace once premiums are paid." },
-        { t: 'Claims are paid within two days.', fx: 'hit', n: 17, why: "Quick claim payment is a concrete reason to stay with them." },
+        { t: 'Our care plan has no excess.', fx: 'hit', n: 17, why: "A zero excess means the client pays nothing when a care claim is made." },
         { t: 'Her daughter is our tied agent.', fx: 'heal', n: 15, tag: 'Tied agent', why: "A tied agent sells one insurer, so family advice points to them." },
         { t: 'We cut the care premium by 9%.', fx: 'hit', n: 18, why: "A lower premium is a direct price threat on the same cover." },
         { t: 'The ward clerk sends us referrals.', fx: 'hit', n: 16, why: "Ward referrals send new buyers to their desk, not yours." },
@@ -170,7 +170,7 @@ const DISTRICTS = [
       real: [
         { t: 'Our clinic app books the same day.', fx: 'hit', n: 17, why: "Same-day booking makes their health service easier to use." },
         { t: 'New hires get cover on day one.', fx: 'hit', n: 16, why: "Cover from the first day of work closes a gap you might sell into." },
-        { t: 'Hospital cash pays in 24 hours.', fx: 'hit', n: 18, why: "Fast hospital cash is a benefit buyers notice when they claim." },
+        { t: 'Pre-existing asthma is covered here.', fx: 'hit', n: 18, why: "Covering a pre-existing condition removes a common reason to stay uninsured." },
         { t: 'The station kiosk sells only us.', fx: 'shield', n: 0, tag: 'Tied kiosk', why: "An exclusive kiosk means commuters can buy only their policy there." },
         { t: 'Our premium is ¥1,200 a month.', fx: 'hit', n: 19, why: "A stated monthly premium is a price the buyer can compare at once." },
         { t: 'HR already enrolled the whole floor.', fx: 'heal', n: 16, tag: 'Group scheme', why: "Group enrolment through HR signs staff up before you can pitch." },
@@ -230,7 +230,7 @@ const DISTRICTS = [
         'Duration is a feeling, mostly.',
       ],
       real: [
-        { t: 'We lock 1.4% for eight years.', fx: 'hit', n: 20, why: "A guaranteed rate for a set term competes directly with an annuity." },
+        { t: 'We pay the annuity every month.', fx: 'hit', n: 20, why: "Monthly annuity payments help a retiree cover bills as they fall due." },
         { t: 'Your hedge drag is 180 bps.', fx: 'hit', n: 21, why: "Hedge drag is the cost of currency cover and cuts your net yield." },
         { t: 'Our desk will not novate your hedge.', fx: 'shield', n: 0, tag: 'Desk freeze', why: "If they will not novate, you cannot move the hedge to another party." },
         { t: 'We wrap the annuity inside a loan.', fx: 'hit', n: 20, why: "An annuity sold inside a loan reaches the borrower at the point of credit." },
@@ -261,8 +261,8 @@ const DISTRICTS = [
         'Alignment is pencilled for Friday.',
       ],
       real: [
-        { t: 'Our premium comes off the payslip.', fx: 'hit', n: 20, why: "Payslip deduction keeps their premium paid without a fresh sale." },
-        { t: 'We settle cancer claims in a week.', fx: 'hit', n: 21, why: "Settling a cancer claim in a week is a service standard buyers can check." },
+        { t: 'Income cover starts after 90 days.', fx: 'hit', n: 20, why: "Income protection replaces salary when illness stops someone working." },
+        { t: 'We pay for a second medical opinion.', fx: 'hit', n: 21, why: "A paid second opinion is a benefit a worried buyer can compare." },
         { t: 'The tower clinic refers patients here.', fx: 'heal', n: 17, tag: 'Clinic tie', why: "Clinic referrals send patients to one insurer before they compare quotes." },
         { t: 'You cannot quote inside our lobby.', fx: 'shield', n: 0, tag: 'Site ban', why: "If you cannot quote on site, their staff never hear your offer." },
         { t: 'We waived the waiting period.', fx: 'hit', n: 20, why: "Waiving the waiting period means the cover starts immediately." },
@@ -292,7 +292,7 @@ const DISTRICTS = [
         "We're harvesting the soft commits.",
       ],
       real: [
-        { t: 'We guarantee 1.6% for five years.', fx: 'hit', n: 22, why: "A guaranteed rate for five years is a firm offer against a floating return." },
+        { t: 'Our fund holds more cash than yours.', fx: 'hit', n: 22, why: "More cash lets a fund meet withdrawals without selling assets cheaply." },
         { t: 'Your yen funding costs 90 bps.', fx: 'hit', n: 21, why: "Higher yen funding costs cut the return left after financing the book." },
         { t: 'Our bank will not quote your book.', fx: 'shield', n: 0, tag: 'No line', why: "If their bank will not quote, you lose a funding or hedge line." },
         { t: 'We credit interest weekly, not yearly.', fx: 'hit', n: 20, why: "Weekly crediting pays interest sooner than a yearly credit." },
