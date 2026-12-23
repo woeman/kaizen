@@ -196,6 +196,12 @@ function skyline(d) {
     ${bldg(118, 72, 160, '#453858')}${bldg(214, 70, 180, '#403454')}
     <rect x="40" y="348" width="80" height="52" fill="#d4a23c" ${S2}/><rect x="280" y="344" width="84" height="56" fill="#c8373b" ${S2}/>
     <circle cx="200" cy="352" r="22" fill="#1b1b24" ${S2}/><circle cx="200" cy="352" r="10" fill="#d4a23c"/>`;
+  if (d.id !== 'tokyo') return `
+    ${bldg(-8, 56, 140, p.sky1)}${bldg(48, 48, 190, '#2e3d5c')}${bldg(300, 52, 170, '#34446a')}${bldg(348, 60, 130, p.ground)}
+    ${bldg(110, 64, 110, '#4a5a7c')}${bldg(230, 58, 128, '#45567a')}
+    <rect x="150" y="318" width="100" height="82" fill="#d8c49a" ${S}/>
+    <path d="M150 318 L200 286 L250 318 Z" fill="#6a4a38" ${S}/>
+    <rect x="186" y="348" width="28" height="52" fill="#2c3a40" ${S2}/>`;
   // Marunouchi: the red-brick station with its domes, and glass towers behind.
   return `
     ${bldg(-6, 70, 260, '#3a2f45', 400, true, '#f6d98a')}${bldg(330, 80, 280, '#342a40', 400, true, '#f6d98a')}${bldg(70, 50, 200, '#43354f')}${bldg(282, 52, 210, '#43354f')}
@@ -221,6 +227,98 @@ function ground(d) {
     s += `<g opacity=".55"><circle cx="${x}" cy="${y - 22}" r="4.5" fill="${INK}"/><path d="M${x - 5} ${y - 16} h10 l2 16 h-14z" fill="${INK}"/><rect x="${x + 6}" y="${y - 8}" width="6" height="5" fill="${INK}"/></g>`;
   }
   return s;
+}
+
+function rootForm(id) {
+  try {
+    const raw = JSON.parse(localStorage.getItem('kaizen-v1') || 'null');
+    return raw && raw.forms && raw.forms[id] ? raw.forms[id].form : 0;
+  } catch (e) { return 0; }
+}
+
+// Extra creatures for the grown book. Same ink, same paper.
+function beast(id) {
+  const ink = INK;
+  if (id === 'swallow' || id === 'gull') return `
+    <path d="M28 118 C70 70 130 62 176 88 C140 92 118 108 108 128 C96 108 70 112 28 118Z" fill="${id === 'gull' ? '#dfe7ee' : '#2a3348'}" ${S}/>
+    <path d="M108 128 L168 150 L112 142" fill="${id === 'gull' ? '#fbf6ea' : '#3a4660'}" ${S2}/>
+    <circle cx="150" cy="96" r="3" fill="${ink}"/><path d="M168 98 L188 104 L168 106" fill="#e0a43a" ${S2}/>`;
+  if (id === 'warbler') return `
+    <ellipse cx="96" cy="120" rx="48" ry="28" fill="#c4b06a" ${S}/>
+    <path d="M70 108 C60 70 110 58 128 92" fill="#d8c888" ${S2}/>
+    <circle cx="132" cy="108" r="3" fill="${ink}"/><path d="M146 114 L170 120 L146 122" fill="#7a6a3a" ${S2}/>
+    <path d="M60 140 L48 176 M112 142 L120 176" stroke="${ink}" stroke-width="3"/>`;
+  if (id === 'deer') return `
+    <ellipse cx="100" cy="128" rx="50" ry="26" fill="#c4a06a" ${S}/>
+    <path d="M140 116 C168 100 176 78 168 64" fill="none" stroke="${ink}" stroke-width="6"/>
+    <circle cx="168" cy="70" r="8" fill="#c4a06a" ${S}/>
+    <path d="M162 58 L154 36 M170 56 L182 34" stroke="${ink}" stroke-width="2.4"/>
+    <circle cx="172" cy="68" r="2" fill="${ink}"/>
+    <path d="M70 148 L64 184 M118 148 L126 184" stroke="${ink}" stroke-width="3"/>`;
+  if (id === 'owl') return `
+    <ellipse cx="100" cy="118" rx="42" ry="50" fill="#5a5348" ${S}/>
+    <circle cx="84" cy="108" r="12" fill="#f3e6c8" ${S2}/><circle cx="116" cy="108" r="12" fill="#f3e6c8" ${S2}/>
+    <circle cx="84" cy="108" r="4" fill="${ink}"/><circle cx="116" cy="108" r="4" fill="${ink}"/>
+    <path d="M100 120 L94 132 L106 132 Z" fill="#e0a43a" ${S2}/>
+    <path d="M62 86 L54 62 L78 80 M138 86 L146 62 L122 80" fill="#5a5348" ${S}/>`;
+  if (id === 'hare') return `
+    <ellipse cx="100" cy="130" rx="40" ry="28" fill="#e6d3b0" ${S}/>
+    <path d="M78 108 C70 60 86 48 92 78 M118 108 C128 58 112 46 108 78" fill="#e6d3b0" ${S}/>
+    <circle cx="118" cy="124" r="3" fill="${ink}"/><path d="M128 132 h16" stroke="${ink}" stroke-width="2"/>
+    <path d="M70 150 L62 182 M120 150 L128 182" stroke="${ink}" stroke-width="3"/>`;
+  if (id === 'sparrow' || id === 'moth') return id === 'moth' ? `
+    <ellipse cx="100" cy="120" rx="16" ry="28" fill="#6a5080" ${S}/>
+    <path d="M86 110 C40 70 36 130 86 128 M114 110 C160 70 164 130 114 128" fill="#c8b0d8" ${S}/>
+    <circle cx="100" cy="96" r="3" fill="${ink}"/>` : `
+    <ellipse cx="100" cy="124" rx="36" ry="24" fill="#8a7058" ${S}/>
+    <path d="M78 116 C70 88 110 80 124 108" fill="#a88868" ${S2}/>
+    <circle cx="124" cy="116" r="2.5" fill="${ink}"/><path d="M136 120 L156 124 L136 126" fill="#7a6a3a" ${S2}/>
+    <path d="M78 144 L70 176 M112 146 L120 176" stroke="${ink}" stroke-width="3"/>`;
+  if (id === 'hearth') return `
+    <ellipse cx="100" cy="128" rx="44" ry="28" fill="#d8c4a0" ${S}/>
+    <path d="M70 112 L62 78 L88 104 M130 112 L140 78 L112 104" fill="#d8c4a0" ${S}/>
+    <circle cx="88" cy="124" r="3" fill="${ink}"/><circle cx="112" cy="124" r="3" fill="${ink}"/>
+    <path d="M96 136 h8" stroke="${ink}" stroke-width="2"/>
+    <path d="M148 132 C176 120 180 150 156 156" fill="#d8c4a0" ${S}/>`;
+  if (id === 'namazu' || id === 'kappa') return `
+    <ellipse cx="104" cy="124" rx="58" ry="26" fill="${id === 'kappa' ? '#3f7d5a' : '#4a5a48'}" ${S}/>
+    <path d="M48 124 C20 100 18 140 48 136" fill="${id === 'kappa' ? '#7fb2a8' : '#3f7d5a'}" ${S}/>
+    <circle cx="146" cy="118" r="3" fill="${ink}"/>
+    <path d="M160 124 h18" stroke="${ink}" stroke-width="2"/>
+    ${id === 'kappa' ? `<ellipse cx="104" cy="96" rx="16" ry="8" fill="#d8c48a" ${S2}/>` : `<path d="M120 108 q10 -16 22 -4" fill="none" stroke="${ink}" stroke-width="2"/>`}`;
+  if (id === 'tatsu') return `
+    <path d="M30 140 C50 80 90 70 120 96 C140 70 170 78 176 110 C150 104 140 120 128 140 C110 118 80 128 60 150 Z" fill="#2a5590" ${S}/>
+    <circle cx="150" cy="100" r="3" fill="#fbf6ea"/><path d="M168 108 L190 100" stroke="${ink}" stroke-width="2"/>
+    <path d="M70 150 q20 16 40 0" fill="none" stroke="#7fb2a8" stroke-width="4"/>`;
+  if (id === 'ox') return `
+    <ellipse cx="104" cy="128" rx="52" ry="28" fill="#6b5344" ${S}/>
+    <path d="M70 112 C60 88 78 84 84 104 M138 112 C150 86 132 82 126 104" fill="#e6d3b0" ${S}/>
+    <circle cx="128" cy="122" r="3" fill="${ink}"/>
+    <path d="M72 150 L66 184 M124 150 L132 184" stroke="${ink}" stroke-width="3"/>`;
+  if (id === 'horse') return `
+    <ellipse cx="96" cy="124" rx="48" ry="26" fill="#8a5a3a" ${S}/>
+    <path d="M132 112 C160 96 168 78 156 68" fill="none" stroke="${ink}" stroke-width="8"/>
+    <circle cx="158" cy="74" r="3" fill="${ink}"/>
+    <path d="M60 144 L52 182 M110 146 L118 182" stroke="${ink}" stroke-width="3"/>
+    <path d="M70 108 C78 84 96 88 92 110" fill="#6b3f24" ${S2}/>`;
+  if (id === 'firefly') return `
+    <ellipse cx="100" cy="120" rx="22" ry="30" fill="#3a3f28" ${S}/>
+    <ellipse cx="100" cy="138" rx="14" ry="12" fill="#d4a23c" ${S2}/>
+    <path d="M78 108 C40 80 48 130 80 124 M122 108 C160 80 152 130 120 124" fill="#f3e6c8" ${S2}/>
+    <circle cx="100" cy="100" r="3" fill="${ink}"/>`;
+  if (id === 'baku') return `
+    <ellipse cx="100" cy="128" rx="50" ry="30" fill="#5a5348" ${S}/>
+    <path d="M140 120 C168 112 176 128 160 140" fill="#5a5348" ${S}/>
+    <circle cx="128" cy="120" r="3" fill="${ink}"/>
+    <path d="M70 150 L64 182 M120 152 L128 182" stroke="${ink}" stroke-width="3"/>
+    <path d="M78 108 C70 84 96 80 100 104" fill="#3a3450" ${S2}/>`;
+  if (id === 'kodama') return `
+    <circle cx="100" cy="108" r="36" fill="#f3e6c8" ${S}/>
+    <circle cx="88" cy="104" r="4" fill="${ink}"/><circle cx="112" cy="104" r="4" fill="${ink}"/>
+    <path d="M92 122 q8 6 16 0" fill="none" stroke="${ink}" stroke-width="2"/>
+    <path d="M100 144 V184" stroke="${ink}" stroke-width="4"/>
+    <path d="M70 168 Q100 150 130 168" fill="#3f7d5a" ${S2}/>`;
+  return `<circle cx="100" cy="120" r="36" fill="#f3e6c8" ${S}/>`;
 }
 
 // ------- Your products, drawn as the lucky creatures of old prints ---------
@@ -277,7 +375,7 @@ function creature(id) {
       <path d="M118 132 L112 142 L128 140 Z" fill="#2a221c" ${S2}/>
       <path d="M112 148 q10 6 20 0" fill="none" stroke="${INK}" stroke-width="2"/>
       <path d="M70 140 Q78 150 70 156" fill="#fbf6ea"/>`;
-    if (id === 'koi') body = `
+    if (id === 'koi' || id === 'tai' || id === 'ayu') body = `
       <path d="M10 178 q20 -14 40 0 q20 14 40 0 q20 -14 40 0 q20 14 40 0" fill="none" stroke="#5f8cc0" stroke-width="5"/>
       ${[30, 60, 150].map(x => `<circle cx="${x}" cy="164" r="5" fill="#fbf6ea" ${S2}/>`).join('')}
       <path d="M30 130 C20 110 14 96 2 92 C18 82 34 92 40 108 C40 88 50 80 60 76 C52 96 54 112 48 124 Z" fill="#fbf6ea" ${S}/>
@@ -287,7 +385,11 @@ function creature(id) {
       <path d="M112 112 C116 132 104 142 92 142 C96 130 100 122 98 114 Z" fill="#fbf6ea" ${S2}/>
       ${[0, 1, 2, 3, 4].map(i => [0, 1].map(j => `<path d="M${72 + i * 16} ${96 - i * 5 + j * 12} q6 -6 12 0" fill="none" stroke="${INK}" stroke-width="1.4" opacity=".6"/>`).join('')).join('')}
       <circle cx="170" cy="64" r="3" fill="${INK}"/><path d="M184 76 q10 8 8 22 M180 80 q4 10 -2 18" fill="none" stroke="${INK}" stroke-width="2"/>`;
-    return `<svg class="art creature c-${id}" viewBox="0 0 200 200" aria-hidden="true">${body}</svg>`;
+    if (!body) body = beast(id);
+    const form = (rootForm(id) || 0);
+    if (form >= 1) body += `<circle cx="168" cy="168" r="16" fill="#d4a23c" ${S2}/><path d="M160 168 l6 6 l12 -12" fill="none" stroke="${INK}" stroke-width="2.4"/>`;
+    if (form >= 2) body += `<path d="M18 36 h28 l-6 18 h-16z" fill="#c8373b" ${S2}/>`;
+    return `<svg class="art creature c-${id} form${form}" viewBox="0 0 200 200" aria-hidden="true">${body}</svg>`;
   });
 }
 
@@ -418,7 +520,12 @@ function hanko(text, size = 120, col = VERM) {
 }
 
 // ------- The map: the Yamanote line loop over Tokyo (Fuji to the south-west, the bay to the south-east) ---------
-const MAP_POS = { sugamo: -108, ikebukuro: -142, shinjuku: 188, shibuya: 156, ebisu: 128, shinagawa: 96, roppongi: 50, tokyo: 14, akihabara: -24, ueno: -64 };
+const MAP_POS = {
+  shibuya: 156, harajuku: 172, meguro: 140, ebisu: 128, shinagawa: 96, tamachi: 78,
+  sugamo: -108, komagome: -90, ueno: -64, yanaka: -48, asakusa: -36, nippori: -20,
+  ikebukuro: -142, akihabara: -24, kanda: 2, ryogoku: -8, tsukiji: 28, toyosu: 42,
+  shinjuku: 188, roppongi: 50, akasaka: 62, toranomon: 36, nihonbashi: 18, tokyo: 14,
+};
 const MC = [200, 360], MR = [125, 225];
 function mapXY(deg) { const a = deg * Math.PI / 180; return [MC[0] + Math.cos(a) * MR[0], MC[1] + Math.sin(a) * MR[1]]; }
 
@@ -434,17 +541,19 @@ function mapArt(state) {
       <rect width="400" height="740" filter="url(#fibre)"/></svg>`);
   let loop = '';
   for (let i = 0; i < 30; i++) { const [x, y] = mapXY(i * 12); loop += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="#fbf6ea" stroke="${INK}" stroke-width="1.6"/>`; }
-  const nextId = (DISTRICTS.find(d => !state.won.includes(d.id)) || {}).id;
-  const stops = DISTRICTS.map(d => {
-    const [x, y] = mapXY(MAP_POS[d.id]);
-    const won = state.won.includes(d.id), next = d.id === nextId, locked = !won && !next;
-    return `<g class="stop ${won ? 'won' : ''} ${next ? 'next' : ''} ${locked ? 'locked' : ''}" data-go="${d.id}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" role="button" aria-label="${d.name}">
-      ${next ? `<circle class="ring" r="30" fill="none" stroke="${VERM}" stroke-width="3.4"/>` : ''}
-      <circle r="22" fill="${won ? VERM : locked ? '#d8cfb8' : '#fbf6ea'}" ${S}/>
-      <text y="${won ? 1 : 5}" text-anchor="middle" font-family="Shippori Mincho B1, serif" font-weight="800" font-size="${d.jp.length > 2 ? 11 : 15}" fill="${won ? '#fbf6ea' : locked ? '#8a826e' : INK}">${d.jp}</text>
-      ${won ? `<text y="15" text-anchor="middle" font-family="Shippori Mincho B1, serif" font-weight="800" font-size="9" fill="#fbf6ea">契約</text>` : ''}
-      ${d.boss && !won ? `<g transform="translate(18 -18)">${mon('crown', 18).replace('<svg', '<svg x="-9" y="-9"')}</g>` : ''}
-      <g transform="translate(${d.id === 'ebisu' ? -52 : d.id === 'roppongi' ? 54 : 0} ${d.id === 'ebisu' || d.id === 'roppongi' ? 8 : 38})"><rect x="-40" y="-10" width="80" height="20" rx="10" fill="${INK}"/><text y="4" text-anchor="middle" font-family="Zen Maru Gothic, sans-serif" font-weight="700" font-size="11" fill="#fbf6ea">${d.name}</text></g>
+  const open = (window.KRules && KRules.nextStops) ? KRules.nextStops(state).map(d => d.id) : [];
+  const nextId = open[0] || (DISTRICTS.find(d => !state.won.includes(d.id)) || {}).id;
+  const chapter = (window.KRules && KRules.currentChapter) ? KRules.currentChapter(state) : 1;
+  const shown = DISTRICTS.filter(d => d.chapter === chapter);
+  const stops = shown.map((d, idx) => {
+    const ang = -140 + idx * (280 / Math.max(1, shown.length - 1));
+    const [x, y] = mapXY(ang);
+    const won = state.won.includes(d.id), next = open.includes(d.id), locked = !won && !next;
+    const closed = (state.closed || []).includes(d.id);
+    return `<g class="stop ${won ? 'won' : ''} ${next ? 'next' : ''} ${locked || closed ? 'locked' : ''}" data-go="${d.id}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" role="button" aria-label="${d.name}">
+      ${next ? `<circle class="ring" r="26" fill="none" stroke="${VERM}" stroke-width="3.4"/>` : ''}
+      <circle r="20" fill="${won ? VERM : locked || closed ? '#d8cfb8' : '#fbf6ea'}" ${S}/>
+      <text y="5" text-anchor="middle" font-family="Hiragino Mincho ProN, serif" font-weight="800" font-size="13" fill="${won ? '#fbf6ea' : locked ? '#8a826e' : INK}">${d.jp}</text>
     </g>`;
   }).join('');
   return `<div class="mapwrap">${base}<svg class="art mapover" viewBox="0 0 400 740" preserveAspectRatio="xMidYMid meet">
