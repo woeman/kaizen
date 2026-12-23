@@ -38,6 +38,10 @@ The rebrand memo changes only the opening line of that stop. A whole fight of on
 
 Chapter three face scale is 1.5 and chapter four is 1.22. A greedy caller who presses and leans on buzzwords was stalling on Roppongi when chapter four sat at 1.58. The lower faces keep a correct call able to finish that chapter.
 
+## Screens
+
+The carry-four list scrolls above To the desk, so the button does not cover a product name. The list stops on a whole row, so a card is not sliced above the button. Map stop chips use the English name and wrap, so a stop name is not sliced at the edge of the frame.
+
 ## Share
 
 The twenty-four stops add up to 100% of the Tokyo book, and share is capped at 100 so a full run cannot print 116.

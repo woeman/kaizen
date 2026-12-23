@@ -215,7 +215,7 @@
         <div class="who">${G.partner ? `<span class="tchip">${icon('golf', 22)} Tanaka-san</span>` : `<span class="tchip">${icon('stamp', 22)} ×${G.stamps}</span>`}</div>
       </div>
       ${mapArt(G)}
-      <div class="stoplist">${open.map(d => `<button class="stopbtn ${d.id === next.id ? 'now' : ''}" data-go="${d.id}">${d.jp} ${d.name}${d.side ? ' · side' : ''}${d.boss ? ' · boss' : ''}</button>`).join('')}</div>
+      <div class="stoplist">${open.map(d => `<button class="stopbtn ${d.id === next.id ? 'now' : ''}" data-go="${d.id}">${d.name}${d.side ? ' · side' : ''}${d.boss ? ' · boss' : ''}</button>`).join('')}</div>
       <button class="btn big mapgo" id="go">${next.jp} ${next.name}${next.boss ? ' · Boss' : ''}</button>`);
     const goTo = d => { SND.fx.tap(); beforeStop(d); };
     document.getElementById('go').onclick = () => goTo(next);
@@ -256,6 +256,21 @@
     pickTeam(d);
   }
 
+  function fitPickRows() {
+    const box = document.querySelector('.pick .prods');
+    if (!box) return;
+    box.style.maxHeight = '';
+    const clip = box.getBoundingClientRect();
+    let last = 0;
+    box.querySelectorAll('.prod').forEach(card => {
+      const r = card.getBoundingClientRect();
+      if (r.top >= clip.top - 1 && r.bottom <= clip.bottom + 1) last = Math.max(last, r.bottom);
+    });
+    if (!last) return;
+    const next = Math.ceil(last - clip.top + 8);
+    if (next + 2 < clip.height) box.style.maxHeight = next + 'px';
+  }
+
   function pickTeam(d) {
     petals(false);
     const ids = G.unlocked.slice();
@@ -287,6 +302,7 @@
     };
     document.getElementById('go').onclick = go;
     onKey = k => { if (k === 'enter' || k === ' ') go(); };
+    fitPickRows();
     if (G.watch) setTimeout(() => {
       const fit = ids.find(id => PRODUCTS[id].type === d.mood) || ids[0];
       G.team = [fit].concat(ids.filter(x => x !== fit)).slice(0, 4);
@@ -819,4 +835,5 @@
   if (window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot(window.claude?.hot?.data ?? {});
   if (location.hash === '#watch') setTimeout(startWatch, 300);
   addEventListener('hashchange', () => { if (location.hash === '#watch') startWatch(); });
+  addEventListener('resize', () => fitPickRows());
 }
