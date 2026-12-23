@@ -59,6 +59,7 @@
     if (Array.isArray(raw.won)) G.won = raw.won.slice();
     if (raw.partner === true || raw.partner === false) G.partner = raw.partner;
     ['share', 'cut', 'stamps'].forEach(k => { if (typeof raw[k] === 'number') G[k] = raw[k]; });
+    if (G.share > 100) G.share = 100;
     if (raw.seenHint) G.seenHint = true;
     const keep = ['trust', 'cash', 'reserve', 'reinsure', 'chapterSeen', 'memo', 'ending', 'ng', 'lastStyle',
       'buzzUsed', 'claimsPaid', 'claimsRefused', 'fairPaid', 'losses', 'conceded', 'pressed', 'asked',

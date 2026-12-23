@@ -151,6 +151,8 @@
     G = SAVE.fresh(); G.watch = false; G.seenHint = true; G.partner = false; G.daily = day;
     const d = DISTRICTS[RULES.dailySeed(day) % DISTRICTS.length];
     G.team = SAVE.STARTERS.slice(0, 4);
+    const fit = G.team.find(id => d.mood === 'all' || PRODUCTS[id].type === d.mood);
+    if (fit) G.team = [fit].concat(G.team.filter(id => id !== fit));
     battle(d, G.team[0], true);
   }
 
@@ -681,9 +683,10 @@
         document.getElementById('go').onclick = async () => { try { await navigator.clipboard.writeText(text); } catch (e) {} title(); };
         return;
       }
-      const gain = d.share, cut = G.partner ? gain * DATA.PARTNER.cut : 0;
       if (!G.won.includes(d.id)) G.won.push(d.id);
-      G.share += gain - cut; G.cut += cut; if (!G.partner) G.stamps++;
+      const paid = RULES.addShare(G, d);
+      const gain = paid.gain, cut = paid.cut;
+      if (!G.partner) G.stamps++;
       G.trust = clamp(G.trust + 1, 0, 100);
       (d.unlocks || []).forEach(id => { if (!G.unlocked.includes(id)) G.unlocked.push(id); });
       RULES.growAfterWin(G, G.team);

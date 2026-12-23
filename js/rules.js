@@ -110,7 +110,7 @@
   function blockChip(line, d) {
     const n = line.n || 0;
     if (!(line.fx === 'hit' || lineIsReal(line, d.id))) return 0;
-    return Math.round(n * (d.chapter >= 2 ? 0.76 : 0.22));
+    return Math.round(n * (d.chapter >= 2 ? 0.80 : 0.22));
   }
 
   function missCost(line, call, d) {
@@ -160,6 +160,21 @@
     let chosen = d.phases[0];
     d.phases.forEach(p => { if (ratio <= p.above) chosen = p; });
     return chosen;
+  }
+
+  function bookShare(G) {
+    const won = G.won || [];
+    const gross = DATA.DISTRICTS.filter(d => won.includes(d.id)).reduce((n, d) => n + d.share, 0);
+    const cut = G.partner ? gross * DATA.PARTNER.cut : 0;
+    return { share: clamp(Math.round((gross - cut) * 10) / 10, 0, 100), cut: Math.round(cut * 10) / 10 };
+  }
+
+  function addShare(G, district) {
+    const gain = district.share;
+    const cut = G.partner ? gain * DATA.PARTNER.cut : 0;
+    G.cut = Math.round(((G.cut || 0) + cut) * 10) / 10;
+    G.share = clamp(Math.round(((G.share || 0) + gain - cut) * 10) / 10, 0, 100);
+    return { gain, cut };
   }
 
   function priceFactor(G, id) {
@@ -466,7 +481,7 @@
       stops.push({ id: d.id, chapter: d.chapter, tries, first, won });
       if (!won) break;
       G.won.push(d.id);
-      G.share += d.share;
+      addShare(G, d);
       growAfterWin(G, G.team);
       unlockFor(G, d);
       if (G.won.length % 3 === 0) {
@@ -495,7 +510,7 @@
 
   const api = {
     clamp, mulberry, liveProduct, formOf, growAfterWin, noteUse, spoken, lineIsReal, resolveCall, followUp,
-    faceStart, credStart, correctFace, followFace, blockChip, missCost, CARD_SCALE, teamFits,
+    faceStart, credStart, correctFace, followFace, blockChip, missCost, CARD_SCALE, teamFits, bookShare, addShare,
     remember, phaseFor, bookEvent, applyOffice, payClaim, endingFor, awardCheck, nextStops,
     currentChapter, campaignDone, dailySeed, dailyShare, fight, drawLine, BOTS, runCampaign, priceFactor,
   };

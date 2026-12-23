@@ -38,6 +38,10 @@ The rebrand memo changes only the opening line of that stop. A whole fight of on
 
 Chapter three face scale is 1.5 and chapter four is 1.22. A greedy caller who presses and leans on buzzwords was stalling on Roppongi when chapter four sat at 1.58. The lower faces keep a correct call able to finish that chapter.
 
+## Share
+
+The twenty-four stops add up to 100% of the Tokyo book, and share is capped at 100 so a full run cannot print 116.
+
 ## Company
 
 The office is four taps: one price, one reinsurance choice, one reserve, one hire. Book events land about every third stop. The result is one sentence. A battle win moves Tokyo trust by 1. Paying a fair claim moves it by 8, and refusing one moves it by 10. Conceding a point restores credibility and leaves trust alone, so a polite fight cannot wash out a refused claim.

@@ -103,6 +103,18 @@ test('twenty-four products and twenty-four stops', () => {
   assert.strictEqual(KDATA.DISTRICTS.length, 24);
 });
 
+test('the full book is 100 share and cannot pass 100', () => {
+  const sum = KDATA.DISTRICTS.reduce((n, d) => n + d.share, 0);
+  assert.strictEqual(Math.round(sum * 10) / 10, 100);
+  const G = SAVE.fresh();
+  G.partner = false;
+  KDATA.DISTRICTS.forEach(d => { G.won.push(d.id); R.addShare(G, d); });
+  assert.ok(G.share <= 100);
+  assert.strictEqual(G.share, 100);
+  const old = SAVE.migrate({ won: ['shibuya'], share: 116, partner: false });
+  assert.strictEqual(old.share, 100);
+});
+
 test('rival lines stay under 45 characters and number at least 600', () => {
   let n = 0;
   for (const pack of Object.values(KDATA.LINES)) {
