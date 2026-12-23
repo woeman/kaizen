@@ -32,3 +32,34 @@ Ukiyo-e woodblock print meets the boardroom: flat colours, thick dark ink outlin
 | `partner-tanaka.webp` | 800 × 960 | Tanaka-san, your local partner | A kindly retired insurance agent in a cream golf shirt, red cap and round glasses, golf club over his shoulder. |
 
 The firm crests (mon), hanko stamps, card icons and the speech bubbles stay in code: they need to change with the game, and they are small.
+
+## New pictures
+
+Until a file is listed in `js/art-ready.js`, the code drawing is the finished picture. Each slot below is 800 × 800 with a transparent ground unless noted. Creatures face right. No letters in the picture.
+
+| File | Size (px) | Where it shows | What it shows |
+|---|---|---|---|
+| `creature-swallow.webp` | 800 × 800 | Swallow Clinic | A dark swallow in a low glide, pale throat, short tail. |
+| `creature-warbler.webp` | 800 × 800 | Warbler Income | A small olive songbird on thin legs, beak open. |
+| `creature-deer.webp` | 800 × 800 | Deer Day | A young deer with short antlers, standing calm. |
+| `creature-owl.webp` | 800 × 800 | Owl Night | A brown owl facing forward, pale eye rings, ear tufts. |
+| `creature-tai.webp` | 800 × 800 | Sea Bream Bond | A red sea bream leaping from a small wave. |
+| `creature-ayu.webp` | 800 × 800 | Sweetfish Deposit | A slender sweetfish, silver-green, mid-leap. |
+| `creature-hare.webp` | 800 × 800 | Hare House | A pale hare with long ears, sitting by a low roof line with no letters. |
+| `creature-sparrow.webp` | 800 × 800 | Sparrow Nest | A brown sparrow beside a small nest of twigs. |
+| `creature-hearth.webp` | 800 × 800 | Hearth Cat | A cream cat with a steady stare, no lucky-coin pose. |
+| `creature-namazu.webp` | 800 × 800 | Namazu Quake | A great catfish, whiskers long, body low to the ground. |
+| `creature-tatsu.webp` | 800 × 800 | Storm Dragon | A blue storm dragon coiled above a gust, dignified, not comic. |
+| `creature-gull.webp` | 800 × 800 | Gull Travel | A white gull with grey wings, one foot lifted. |
+| `creature-ox.webp` | 800 × 800 | Ox Liability | A dark ox with pale horns, standing square. |
+| `creature-horse.webp` | 800 × 800 | Horse Halt | A bay horse halted, head turned right. |
+| `creature-firefly.webp` | 800 × 800 | Firefly Cyber | A firefly with a gold abdomen and clear wings. |
+| `creature-kappa.webp` | 800 × 800 | Kappa Flood | A river kappa, dish on the head, treated as a serious water spirit. |
+| `creature-baku.webp` | 800 × 800 | Baku Key | A baku, tapir-like, quiet and watchful. |
+| `creature-moth.webp` | 800 × 800 | Moon Moth | A pale moth with wide wings, night colours. |
+| `bg-tamachi.webp` | 1080 × 1512 | Chapter 1 boss | Low offices by a canal, dusk, room for the consultant and the creature. |
+| `bg-nippori.webp` | 1080 × 1512 | Chapter 2 boss | Cloth-town roofs and a station stair, warm evening. |
+| `bg-toyosu.webp` | 1080 × 1512 | Chapter 3 boss | Bay warehouses under a storm sky, whitecaps, no logos. |
+| `bg-chapter.webp` | 1080 × 1512 | Other new districts | A spare dusk street that code currently paints from the district palette. |
+| `office-desk.webp` | 1080 × 900 | Office screen | A Tokyo desk: ledger, hanko, one policy jacket, paper texture. |
+| `memo-nebraska.webp` | 800 × 600 | Head-office memo | A cream memo sheet with a red margin, no readable words. |

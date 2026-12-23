@@ -1,0 +1,43 @@
+MAP 渋谷 Shibuya
+PICK crane
+RESULT +3% market share 印 Licence stamp ×1
+  r:Their employer already covers them. | r:We bought the big screen on the crossing. | card:Early detection | w:The metric moved after the meeting. | w:Gen Z wants authentic synergy. | card:Early detection
+MAP 巣鴨 Sugamo
+PICK turtle
+RESULT +5% market share 印 Licence stamp ×2
+  r:Her late husband bought our policy. | r:The day centre already uses our plan. | card:Undercut | w:Longevity is a mindset. | r:We pay claims in three days. | card:Steady hands | r:Our agent visits her every New Year. | r:We cover home nursing from day one. | card:Steady hands
+MAP 品川 Shinagawa
+PICK koi
+RESULT +6% market share 印 Licence stamp ×3
+  w:We're long on alignment. | w:The curve wants a narrative arc. | card:Own licence | w:Basis points moved before lunch. | r:No surrender charge after year three. | card:Rate leap
+MAP 上野 Ueno
+PICK turtle
+RESULT +7% market share 印 Licence stamp ×4
+  w:The roadmap picked up a side quest. | w:We reduced it to a framework. | card:Own licence | w:The KPI was rewritten on Friday. | w:Stakeholders asked for more slides. | card:Steady hands
+MAP 池袋 Ikebukuro
+PICK crane
+RESULT +8% market share 印 Licence stamp ×5
+  r:New hires get cover on day one. | r:Pre-existing asthma is covered here. | card:Branch visit | r:Our premium is ¥1,200 a month. | w:Let's double-click the brief. | card:Undercut | w:The target was reset last Monday. | w:We're leaning into being lean. | card:Early detection
+MAP 秋葉原 Akihabara
+PICK crane
+RESULT +9% market share 印 Licence stamp ×6
+  r:We undercut your premium by ¥900. | r:Checkout quotes in twelve seconds. | r:Payroll already deducts our premium. | card:Own licence | w:The beta is still marked internal. | w:The API needs a narrower brief. | w:We're shipping the roadmap. | card:Bank bundle | r:Unused months are refunded in cash. | r:Their phone plan includes our cover. | w:The A/B test returned a maybe. | card:Undercut
+MAP 恵比寿 Ebisu
+PICK koi
+RESULT +10% market share 印 Licence stamp ×7
+  w:The close slipped past the quarter. | r:We wrap the annuity inside a loan. | r:We pay the annuity every month. | card:Rate leap | w:Let's mark the narrative to market. | r:Our surrender values beat yours. | w:The economics can wait for Treasury. | card:Rate leap | w:The term sheet wants alignment. | r:The trustee already picked our fund. | r:Our desk will not novate your hedge. | card:Own licence
+MAP 新宿 Shinjuku
+PICK crane
+RESULT +11% market share 印 Licence stamp ×8
+  w:The deck is still finding itself. | r:We waived the waiting period. | w:The pre-meet starts in four minutes. | card:Own licence | w:We're directionally committed. | w:That item can wait behind this one. | w:Alignment is pencilled for Friday. | card:Own licence | w:Let's land the plane. Softly. | w:The calendar has no free half hour.
+MAP 六本木 Roppongi
+PICK koi
+RESULT +12% market share 印 Licence stamp ×9
+  r:Early exit fees on our plan are zero. | r:Our bank will not quote your book. | r:We credit interest weekly, not yearly. | card:Plain English | w:The soft commits need a second look. | r:Your yen funding costs 90 bps. | w:Our alpha is mostly cultural. | card:Own licence | r:Our fund holds more cash than yours. | w:The IC asked for a thinner pack. | w:The option set is still expanding. | card:Plain English | w:The term sheet is still unsigned. | w:The fee stack grew by one more. | r:Two private banks sell only us. | card:Rate leap | w:We're pricing in another coffee.
+MAP 東京 Marunouchi · Boss
+PICK crane
+RESULT +14% market share 印 Licence stamp ×10
+  w:The vision statement is still blank. | r:Three banks will sell only our policies. | w:This item leaves the room today. | card:Own licence | w:We are agile, after approval. | w:Consensus is still in draft. | r:We already rang the regulator. | card:Own licence | w:The roadmap is a circle. | w:Let's minute the silence. | r:The whole group has agreed. Quietly. | card:Bank bundle | w:Governance added one more subcommittee.
+ERRORS
+console: Failed to load resource: the server responded with a status of 404 (File not found)
+console: Failed to load resource: the server responded with a status of 404 (File not found)

@@ -6,7 +6,7 @@ Everything in it is made up: the companies, the people and every number.
 
 ## How it plays
 
-- **Map:** ten stops on the Yamanote line: Shibuya, Sugamo, Shinagawa, Ueno, Ikebukuro, Akihabara, Ebisu, Shinjuku, Roppongi and Marunouchi (the boss).
+- **Map:** twenty-four stops in four chapters, with side stops. The current chapter sits on the loop. Open stops are also listed as buttons.
 - **Partner or alone:** hire Tanaka-san (two strong extra cards, but he takes 30% of every win) or go alone (weaker at first, but each win earns a licence stamp that makes every card stronger).
 - **Pick a product:** your products are your creatures. Crane Cover and Heron Medical suit health worries, Turtle Care and Tanuki Pension suit an ageing town, Koi Annuity and Fox Endowment suit rising rates. A good fit hits harder. The boss changes mood every round.
 - **Their turn:** the consultant throws jargon. Swipe the bubble left for **Waffle** or right for **Real**, or tap the buttons. Call waffle right and they lose face. Wave away a real threat and you take a big hit, then a short note explains why the line was real.
@@ -34,18 +34,22 @@ Kite Bay runs in its own page and keeps no progress. It respects the card game's
 | `index.html` | The card game and title menu. |
 | `kite-bay/` | The independent wind farm game, storm artwork and audio. |
 | `css/style.css` | All styling, animation and the phone layout. |
-| `js/data.js` | All the writing and numbers: districts, consultants, their jargon lines, products, cards. Edit lines here. |
+| `js/data.js` | Districts, products, cards and office events. |
+| `js/lines.js` | Rival lines. Keep every spoken line under 45 characters. |
+| `js/rules.js` | Battle, growth, claims and endings. Tests and bots use this file. |
+| `js/save.js` | Save and load. Old `kaizen-v1` runs still open. |
 | `js/art.js` | Card game pictures, drawn in code as SVG. Each one is a slot that a finished image can replace. |
 | `js/art-ready.js` | The list of finished images that have been dropped into `art/`. |
 | `js/sound.js` | All sound, made in code: koto plucks, taiko, wooden clappers, the hanko stamp, and two music loops. |
-| `js/game.js` | Screens, battles, watch-me-play and controls. |
+| `js/game.js` | Screens, battles, the office, watch-me-play and controls. |
+| `tests/run.js` | `node tests/run.js` checks battles, growth, claims, saves and endings. |
 | `ART-SLOTS.md` | Every image ChatGPT can make, with file name, size and brief. |
 
 No build step: open `index.html` through any static server (for example `npx serve .`), or turn on GitHub Pages for the `main` branch, root folder.
 
 ## Writing jargon lines
 
-In `js/data.js`, each consultant has `waffle` lines (pure buzzwords, no point) and `real` lines (a genuine threat dressed up in business talk). A real line has an effect: `hit` (costs you credibility), `shield` (halves your next card) or `heal` (they win back face). Each real line also has a `why` sentence, shown after a wrong call. Keep every spoken line under 45 characters.
+In `js/lines.js`, each consultant has waffle lines, real lines, and a few shade lines. A waffle line is corporate speech with no point. A real line is a genuine threat. Some lines are true in one district and waffle in another. A wrong call shows one short why sentence. Keep every spoken line under 45 characters.
 
 ## Saving
 
