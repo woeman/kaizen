@@ -42,6 +42,8 @@ Kite Bay runs in its own page and keeps no progress. It respects the card game's
 | `js/art-ready.js` | The list of finished images that have been dropped into `art/`. |
 | `js/sound.js` | All sound, made in code: koto plucks, taiko, wooden clappers, the hanko stamp, and two music loops. |
 | `js/game.js` | Screens, battles, the office, watch-me-play and controls. |
+| `js/watch.js`, `js/watch/` | The wide-screen show for `?watch=1` (`&style=marathon`, `plain`, `buzz`, `bosses` or `stroll`; `&chapter=1` to `4` for the marathon; `&tv=1` inside a TV page). Loaded only then. It fights real battles with `js/rules.js` and never touches a save. |
+| `tests/watch.mjs` | Browser check of the show: replays its fights in the real battle screen. |
 | `tests/run.js` | `node tests/run.js` checks battles, growth, claims, saves and endings. |
 | `ART-SLOTS.md` | Every image ChatGPT can make, with file name, size and brief. |
 

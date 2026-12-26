@@ -832,7 +832,7 @@
   }
 
   const boot = data => { if (data && data.G) { G = SAVE.migrate(data.G); save(); } title(); };
-  if (window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot(window.claude?.hot?.data ?? {});
+  if (window.KaizenWatch) { /* ?watch=1: js/watch.js runs the page */ } else if (window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot(window.claude?.hot?.data ?? {});
   if (location.hash === '#watch') setTimeout(startWatch, 300);
   addEventListener('hashchange', () => { if (location.hash === '#watch') startWatch(); });
   addEventListener('resize', () => fitPickRows());
