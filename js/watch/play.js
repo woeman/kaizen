@@ -107,7 +107,7 @@
   const PLANS = {
     steady: { call(L, d, m) { const k = m() < (L.shade ? .8 : .93); return L.real === k ? 'real' : 'waffle'; },
       follow(L, d, G, B, m) { if (L.shade === 'wrongnum') return 'ask'; if (B.cred < B.credMax * .42) return 'concede'; if (!(G.saved[d.foe.id] || []).length && m() < .4) return 'save'; return 'press'; },
-      card(h, dm, B, G) { let b = 0, v = -1e9; h.forEach((id, i) => { const c = D.CARDS[id]; let s = dm[i] - (c.cost || 0) * (B.cred < B.credMax * .35 ? 2 : .5) + (c.heal && B.cred < B.credMax * .5 ? 22 : 0) + (dm[i] >= B.face ? 60 : 0) + (c.buzz && B.combo ? 7 : 0); if (s > v) { v = s; b = i; } }); return b; } },
+      card(h, dm, B, G) { let b = 0, v = -1e9; h.forEach((id, i) => { const c = D.CARDS[id]; let s = dm[i] - (c.cost || 0) * (B.cred < B.credMax * .35 ? 2 : .5) + (c.heal && B.cred < B.credMax * .5 ? 22 : 0) + (dm[i] >= B.face ? 60 : 0) - (c.buzz ? 5 : 0); if (s > v) { v = s; b = i; } }); return b; } },
     quiet: { call(L, d, m) { const k = m() < (L.shade ? .86 : .96); return L.real === k ? 'real' : 'waffle'; },
       follow(L, d, G, B, m) { if (L.shade === 'wrongnum') return 'ask'; if (B.cred < B.credMax * .6) return 'concede'; return (G.saved[d.foe.id] || []).length ? 'press' : 'save'; },
       card(h, dm, B) { let b = 0, v = -1e9; h.forEach((id, i) => { const c = D.CARDS[id]; const s = (c.buzz ? -500 : 0) + dm[i] + (c.heal ? 6 : 0) + (c.heal && B.cred < B.credMax * .6 ? 22 : 0) + (dm[i] >= B.face ? 60 : 0); if (s > v) { v = s; b = i; } }); return b; } },

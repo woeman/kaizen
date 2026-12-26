@@ -141,7 +141,7 @@
       const k = this.todo.shift(); if (!k) return false; const d = this.d, s = this.scale;
       if (k === 'walk') { if (d.walk) this.sprites = KW.walkers(this.grade); return true; }
       if (k !== 'sky' && !d[k]) return true;
-      const cv = canvas(W * s, H * s), c = cv.getContext('2d'); c.scale(s, s); const p = new Pen(c, this.grade), r = rng(hash(this.id + k)), L = this.lights[k] = [];
+      const q = s * ({ sky: .6, far: .8 }[k] || 1), cv = canvas(W * q, H * q), c = cv.getContext('2d'); c.scale(q, q); const p = new Pen(c, this.grade), r = rng(hash(this.id + k)), L = this.lights[k] = [];
       if (k === 'sky') {
         T.sky(p, this.look === 'sumi' ? 'snow' : (this.look === 'night' && ['day', 'dawn', 'dusk', 'autumn', 'snow'].includes(d.tod)) ? 'night' : d.tod, W);
         if (d.stars || this.look === 'night') T.stars(p, r, W);
@@ -158,7 +158,7 @@
     const key = id + '|' + (look || ''); let q = cache.get(key);
     if (!q) { q = new Place(id, look, scale); cache.set(key, q); }
     q.used = ++tick;
-    if (cache.size > 4) { let old = null; cache.forEach((v, k) => { if (k !== key && (!old || v.used < cache.get(old).used)) old = k; }); if (old) { cache.get(old).free(); cache.delete(old); } }
+    if (cache.size > (look === 'sumi' ? 4 : 3)) { let old = null; cache.forEach((v, k) => { if (k !== key && (!old || v.used < cache.get(old).used)) old = k; }); if (old) { cache.get(old).free(); cache.delete(old); } }
     return q;
   }
   Object.assign(KW, { PLACES: P, PAR, place, image, WORLD: { W, H, G }, placeCache: cache });

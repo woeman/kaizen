@@ -36,7 +36,7 @@ window.KW = window.KW || {};
       let k = rgb(c).slice();
       const lum = k[0] * .3 + k[1] * .59 + k[2] * .11;
       const red = k[0] > 130 && k[0] > k[1] * 1.75 && k[0] > k[2] * 1.75;
-      if (opt.sumi && !red) { const w = opt.warm || [1.03, 1, .93]; const L = clamp((lum - 128) * 1.12 + 132, 0, 250); k = w.map(m => L * m); }
+      if (opt.sumi && !red) { const w = opt.warm || [1.03, 1, .93]; const L = clamp((lum - 112) * 1.2 + 132, 0, 251); k = w.map(m => L * m); }
       if (opt.sat) k = k.map(x => lum + (x - lum) * opt.sat);
       const B = rgb(to), tt = opt.keep && lum > 190 ? t * .5 : t;
       v = css(k.map((x, i) => lerp(x, B[i], tt)));
@@ -247,6 +247,7 @@ c.moveTo(L[0][0], L[0][1]); for (let i = 1; i < n; i++) c.lineTo(L[i][0], L[i][1
     p.line(q => { q.moveTo(cx, y + lh * .2); q.lineTo(cx, y - w * .42); }, 6); for (let i = 0; i < 7; i++) p.ell(cx, y - i * w * .046, w * .05 * (1 - i * .07), 5, 0, GOLD, 2.5); p.circ(cx, y - w * .42, 8, GOLD, 3);
     return y;
   };
+  T.castle = (p, cx, base, w) => { p.shape(q => { q.moveTo(cx - w * .62, base); q.quadraticCurveTo(cx - w * .5, base - w * .12, cx - w * .47, base - w * .3); q.lineTo(cx + w * .47, base - w * .3); q.quadraticCurveTo(cx + w * .5, base - w * .12, cx + w * .62, base); q.closePath(); }, '#a7a294', 5); const r = rng(3); for (let i = 0; i < 46; i++) { const y = base - r() * w * .27, x = cx + (r() - .5) * w * .94; p.rrect(x - 13, y - 9, 20 + r() * 16, 13 + r() * 6, 5, '#b9b4a4', 2, '#6f6a60'); } let y = base - w * .3; [[.86, .2], [.66, .17], [.46, .15]].forEach(([k, h], i) => { p.rect(cx - w * k / 2, y - w * h, w * k, w * h, '#fbf3df', 5); for (let j = 0; j < 6 - i; j++) p.rect(cx - w * k * .4 + j * w * k * .8 / (5 - i || 1) - 7, y - w * h * .62, 14, w * h * .34, '#2c3448', 0); T.roof(p, cx, y - w * h, w * k * 1.32, w * .13, '#3d5a63', { k: .3, orn: i === 2 ? GOLD : 0, under: '#e9dcc0' }); if (i < 2) T.roof(p, cx, y - w * h - w * .005, w * k * .5, w * .15, '#3d5a63', { k: .02, orn: 0, under: '#e9dcc0' }); y -= w * h + w * .1; }); };
   T.torii = (p, cx, base, w, h, c = VERM) => {
     for (const s of [-1, 1]) { p.shape(poly([[cx + s * w * .36 - 17, base], [cx + s * w * .33 - 14, base - h], [cx + s * w * .33 + 14, base - h], [cx + s * w * .36 + 17, base]]), p.grad(cx + s * w * .34 - 16, 0, cx + s * w * .34 + 16, 0, [mix(c, '#ffb08a', .25), [.5, c], [1, mix(c, INK, .35)]]), 4); p.rect(cx + s * w * .36 - 21, base - 28, 42, 30, INK, 3); }
     p.rect(cx - w * .43, base - h * .76, w * .86, h * .07, c, 4); p.rect(cx - 16, base - h * .93, 32, h * .19, c, 4);
