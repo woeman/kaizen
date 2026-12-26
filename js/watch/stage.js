@@ -8,7 +8,7 @@
   class Stage {
     constructor(cv) { this.cv = cv; this.c = cv.getContext('2d', { alpha: false }); this.p = new Pen(this.c); this.wrapCache = new Map(); this.spr = new Map(); this.film = 'stage'; this.size(); }
     size() {
-      const w = innerWidth || 1280, h = innerHeight || 720; let d = Math.min(devicePixelRatio || 1, 2); d = Math.min(d, Math.sqrt(3.9e6 / (w * h))); this.W = Math.round(w * d); this.H = Math.round(h * d); this.cv.width = this.W; this.cv.height = this.H;
+      const w = innerWidth || 1280, h = innerHeight || 720; let d = Math.min(devicePixelRatio || 1, 2); d = Math.min(d, Math.sqrt(3.9e6 / (w * h))) * (this.q || 1); this.W = Math.round(w * d); this.H = Math.round(h * d); this.cv.width = this.W; this.cv.height = this.H;
       this.tall = h > w * 1.05; this.u = this.tall ? this.W / 620 : this.H / 1080; this.uw = this.W / this.u; this.uh = this.H / this.u; this.fs = this.tall ? 1 : clamp(23 / (66 * h / 1080), 1, 1.38); this.scale = Math.min(w, h) < 600 ? .9 : clamp(this.H / 1080, .6, 1.2); this.wrapCache.clear(); this.vg = null;
     }
     layout(film = this.film) {
@@ -47,7 +47,7 @@
       if (o.between) { c.restore(); c.save(); o.between(); }
       img('front'); c.restore(); this.weather(d.wx, A, o.wx == null ? 1 : o.wx, o);
     }
-    photo(pl, cam, A) { const c = this.c, im = K.image(pl.d.img), W = this.W, H = this.H, z = cam.z || 1; c.setTransform(1, 0, 0, 1, 0, 0); if (!im.naturalWidth) { c.fillStyle = '#17325c'; c.fillRect(0, 0, W, H); return; } const k = Math.max(W / im.naturalWidth, H / im.naturalHeight) * z, w = im.naturalWidth * k, h = im.naturalHeight * k, fx = clamp(.5 + (cam.x - 1350) / 1500), fy = clamp(cam.fy == null ? .5 : cam.fy); c.imageSmoothingQuality = 'high'; c.drawImage(im, -(w - W) * fx, -(h - H) * fy, w, h);
+    photo(pl, cam, A) { const c = this.c, im = K.image(pl.d.img), W = this.W, H = this.H, z = cam.z || 1; c.setTransform(1, 0, 0, 1, 0, 0); if (!im.naturalWidth) { c.fillStyle = '#17325c'; c.fillRect(0, 0, W, H); return; } const k = Math.max(W / im.naturalWidth, H / im.naturalHeight) * z, w = im.naturalWidth * k, h = im.naturalHeight * k, fx = clamp(.5 + (cam.x - 1350) / 1500), fy = clamp(cam.fy == null ? .5 : cam.fy); c.imageSmoothingQuality = 'medium'; c.drawImage(im, -(w - W) * fx, -(h - H) * fy, w, h); c.imageSmoothingQuality = 'low';
       if (pl.d.mv === 'turbines') { const x0 = -(w - W) * fx, y0 = -(h - H) * fy; [[180, 540, .5, .3], [576, 582, .8, .7], [964, 540, .52, .1]].forEach(([x, y, s, a], i) => { c.setTransform(k, 0, 0, k, x0, y0); c.translate(x, y); c.scale(s, s); this.turbine(A * (1.6 + i * .3) + a * 6); }); } }
     turbine(a) { const p = this.p; p.shape(q => { q.moveTo(-9, -385); q.lineTo(-20, 0); q.quadraticCurveTo(0, 8, 20, 0); q.lineTo(9, -385); q.closePath(); }, '#ffe7b6', 5); p.c.save(); p.c.translate(0, -390); p.c.rotate(a); for (let i = 0; i < 3; i++) { p.c.rotate(TAU / 3); p.shape(q => { q.moveTo(-7, -10); q.bezierCurveTo(-8, -62, -24, -91, -10, -149); q.quadraticCurveTo(0, -213, 10, -248); q.quadraticCurveTo(16, -207, 10, -103); q.lineTo(6, -10); q.closePath(); }, '#ffe7b6', 5); } p.circ(0, 0, 15, VERM, 5); p.c.restore(); }
     glow(x, y, r, col, a) { const c = this.c; let s = this.spr.get('g' + col); if (!s) { s = canvas(128, 128); new Pen(s.getContext('2d')).glow(64, 64, 64, col, 1); this.spr.set('g' + col, s); } c.globalAlpha = clamp(a); c.drawImage(s, x - r, y - r, r * 2, r * 2); c.globalAlpha = 1; }

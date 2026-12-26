@@ -262,13 +262,15 @@ c.moveTo(L[0][0], L[0][1]); for (let i = 1; i < n; i++) c.lineTo(L[i][0], L[i][1
     br.forEach(b => { const q = tr[b[0]], cx = q[0] + d * b[1] * s, cy = q[1] - s * .06, w = b[2] * s, L = [], n = 7; for (let i = 0; i < n; i++) { const t = i / (n - 1) * 2 - 1; L.push([cx + t * w * .72, cy - Math.cos(t * 1.4) * w * .16, w * (.24 - Math.abs(t) * .09)]); } p.union(L.map(k => c => c.arc(k[0], k[1], k[2], 0, TAU)), g, 3.4); L.forEach(k => { p.c.globalAlpha = .75; for (let a = -2.7; a < -.4; a += .3) p.line(c => { c.moveTo(k[0] + Math.cos(a) * k[2] * .25, k[1] + Math.sin(a) * k[2] * .25); c.lineTo(k[0] + Math.cos(a) * k[2] * .86, k[1] + Math.sin(a) * k[2] * .86); }, 1.8, mix(g, '#b9d8a0', .5)); p.c.globalAlpha = 1; }); });
   };
   const LEAF = { cherry: ['#e58fa6', '#f4b8c4', '#fbdde0'], maple: ['#a82c22', '#dc4a2a', '#f08a3a'], plum: ['#b8335a', '#e0607a', '#f6a8b4'], green: ['#2b6a4c', '#4a8f5c', '#8cba72'], snow: ['#9fb0c0', '#e6e6e0', '#fdfbf4'], ginkgo: ['#c08a1c', '#e6b43a', '#f8da78'] };
+  const dotCache = new Map();
+  function dot(col) { let s = dotCache.get(col); if (!s) { s = canvas(64, 64); const c = s.getContext('2d'); c.fillStyle = col; c.beginPath(); c.arc(32, 32, 30, 0, TAU); c.fill(); if (dotCache.size > 200) dotCache.clear(); dotCache.set(col, s); } return s; }
   T.tree = (p, r, x, y, s, kind = 'cherry', o = {}) => {
     const tips = [], bark = '#3e2b33', C = LEAF[kind];
     const go = (x0, y0, a, l, w, d) => { const x1 = x0 + Math.cos(a) * l, y1 = y0 + Math.sin(a) * l, mx = (x0 + x1) / 2 + (r() - .5) * l * .4, my = (y0 + y1) / 2 + (r() - .5) * l * .25; p.brush([[x0, y0], [mx, my], [x1, y1]], w, bark, 1, .55); if (d < 3) tips.push([x1, y1, d]); if (!d) return; const n = d > 2 ? 3 : 2; for (let i = 0; i < n; i++) go(x1, y1, a + (i - (n - 1) / 2) * (.75 + r() * .25) + (r() - .5) * .35 + (o.lean || 0) * .12, l * (.66 + r() * .16), w * .6, d - 1); };
     go(x, y, -Math.PI / 2 + (o.lean || 0) * .3, s * .34, s * .11, 4);
     // blossom: many small petals, clumped, bigger trees get more of them rather than bigger ones
     const D = [], q0 = clamp(s * .017, 5, 9.5), per = Math.round(clamp(s / 24, 9, 40)); tips.forEach(t => { const sp = s * (.1 + r() * .06); for (let i = 0; i < per; i++) { const a = r() * TAU, q = Math.pow(r(), .6) * sp; D.push([t[0] + Math.cos(a) * q * 1.25, t[1] + Math.sin(a) * q * .7, q0 * (.7 + r() * .8), (Math.sin(a) + 1) / 2 * q / sp]); } });
-    const c = p.c, dots = (list, k, dx, dy, col) => { c.fillStyle = p.col(col); c.beginPath(); list.forEach(d => { c.moveTo(d[0] + dx + d[2] * k, d[1] + dy); c.arc(d[0] + dx, d[1] + dy, d[2] * k, 0, TAU); }); c.fill(); };
+    const c = p.c, dots = (list, k, dx, dy, col) => { const sp = dot(p.col(col)); list.forEach(d => { const q = d[2] * k * 1.0667; c.drawImage(sp, d[0] + dx - q, d[1] + dy - q, q * 2, q * 2); }); };
     dots(D, 1.32, 0, 0, mix(C[0], INK, .55)); dots(D, 1.12, 0, 0, C[0]); dots(D.filter(d => d[3] < .72), .8, -q0 * .2, -q0 * .3, C[1]); dots(D.filter((d, i) => d[3] < .4 && i % 2), .5, -q0 * .3, -q0 * .5, C[2]);
     if (kind === 'cherry' || kind === 'plum') dots(D.filter((d, i) => i % 5 === 0), .2, 0, 0, '#b8335a');
   };
