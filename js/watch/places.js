@@ -36,7 +36,7 @@
     tamachi: { tod: 'night', wx: 'none', sun: [1690, 250, 96, '#f6e6bb'], walk: 7, gy: 850, stars: 1,
       far: (p, r) => { T.ridge(p, r, 740, 130, '#1c335e', '#5b7596', {}); T.city(p, r, -20, 2720, 800, 120, 330, { valley: 1, lit: .55 }); T.mist(p, 640, 200, '#7f94ac', .7); },
       mid: (p, r, L) => { T.latticeTower(p, 1230, 850, 720, L); T.city(p, r, -20, 760, 850, 200, 460, { lit: .6, top: null }); T.city(p, r, 1780, 2720, 850, 200, 460, { lit: .6 }); for (let i = 0; i < 9; i++) T.tree(p, r, 760 + i * 120, 860, 130 + r() * 60, 'green'); },
-      near: (p, r, L) => { T.ground(p, r, 850, '#4a5a7a', '#1d2747'); T.roof(p, 1230, 1000, 10, 4); T.house(p, r, 160, 900, 460, 230, { lit: 1, lights: L }); T.house(p, r, 2060, 900, 480, 230, { lit: 1, lights: L }); },
+      near: (p, r, L) => { T.ground(p, r, 850, '#4a5a7a', '#1d2747'); T.house(p, r, 160, 900, 460, 230, { lit: 1, lights: L }); T.house(p, r, 2060, 900, 480, 230, { lit: 1, lights: L }); },
       front: (p, r) => T.pine(p, r, 120, 1230, 1050, { dir: 1 }) },
     sugamo: { tod: 'autumn', wx: 'maple', sun: [900, 300, 96, '#df3d28'], walk: 10, gy: 860,
       far: (p, r) => { T.ridge(p, r, 720, 260, '#8a4a5a', '#f0b07a', { trees: 1 }); T.mist(p, 560, 260, '#f7cf94', .9); },
