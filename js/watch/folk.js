@@ -85,14 +85,18 @@
     prop(p, f, sk, suit, t, e, boss);
   }
   const rgba = KW.rgba;
+  // cloth patterns, one small repeating tile each
+  const cloths = new Map(), PER = { wave: [68, 68], diamond: [70, 70], three: [30, 30], crown: [60, 104] };
   function weave(p, kind, x, y, w, h, col, a) {
-    const c = p.c; c.save(); c.globalAlpha = a; const L = [];
-    if (kind === 'wave') for (let j = 0; j * 34 < h; j++) for (let i = -1; i * 68 < w; i++) { const X = x + i * 68 + (j % 2) * 34, Y = y + j * 34; L.push([X + 34, Y + 34]); }
-    if (kind === 'wave') p.line(q => L.forEach(k => { for (const r of [32, 21, 10]) { q.moveTo(k[0] - r, k[1]); q.arc(k[0], k[1], r, Math.PI, 0); } }), 3, col);
-    if (kind === 'diamond') p.line(q => { for (let i = -10; i < 24; i++) { q.moveTo(x + i * 70, y); q.lineTo(x + i * 70 + h, y + h); q.moveTo(x + i * 70 + h, y); q.lineTo(x + i * 70, y + h); } }, 3, col);
-    if (kind === 'three') p.line(q => { for (let i = 0; i < 40; i++) { q.moveTo(x + i * 30, y); q.lineTo(x + i * 30, y + h); } }, 3, col);
-    if (kind === 'crown') p.line(q => { for (let j = 0; j * 52 < h; j++) for (let i = 0; i * 60 < w; i++) { const X = x + i * 60 + (j % 2) * 30, Y = y + j * 52; for (let k = 0; k < 6; k++) { q.moveTo(X, Y); q.lineTo(X + Math.cos(k * TAU / 6 + .52) * 30, Y + Math.sin(k * TAU / 6 + .52) * 30); } } }, 2.6, col);
-    c.restore();
+    col = p.col(col); const c = p.c, k = kind + col; let q = cloths.get(k);
+    if (!q) { const [W, H] = PER[kind] || PER.three, cv = KW.canvas(W * 2, H * 2), g = cv.getContext('2d'); g.scale(2, 2); g.strokeStyle = col; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath();
+      for (let ox = -W; ox <= W; ox += W) for (let oy = -H; oy <= H; oy += H) {
+        if (kind === 'wave') for (const [X, Y] of [[34, 34], [0, 68]]) for (const r of [32, 21, 10]) { g.moveTo(ox + X - r, oy + Y); g.arc(ox + X, oy + Y, r, Math.PI, 0); }
+        if (kind === 'diamond') { g.moveTo(ox, oy); g.lineTo(ox + W, oy + H); g.moveTo(ox + W, oy); g.lineTo(ox, oy + H); }
+        if (kind === 'three') { g.moveTo(ox + 15, oy); g.lineTo(ox + 15, oy + H); }
+        if (kind === 'crown') for (const [X, Y] of [[0, 0], [30, 52]]) for (let i = 0; i < 6; i++) { g.moveTo(ox + X, oy + Y); g.lineTo(ox + X + Math.cos(i * TAU / 6 + .52) * 30, oy + Y + Math.sin(i * TAU / 6 + .52) * 30); }
+      } g.stroke(); q = c.createPattern(cv, 'repeat'); if (q.setTransform && window.DOMMatrix) q.setTransform(new DOMMatrix([.5, 0, 0, .5, 0, 0])); if (cloths.size > 60) cloths.clear(); cloths.set(k, q); }
+    c.save(); c.globalAlpha = a; c.fillStyle = q; c.fillRect(x, y, w, h); c.restore();
   }
   function crest(p, kind, x, y, r) {
     p.circ(x, y, r, CREAM, 5); const k = r / 15;
