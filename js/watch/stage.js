@@ -13,7 +13,7 @@
     }
     layout(film = this.film) {
       const { uw, uh, tall, fs } = this;
-      if (tall) return { foe: { x: 350, y: uh * .635, s: .62 }, me: { x: 168, y: uh - 112, s: .66 }, tx: { x: 30, y: 74, w: 560, size: 45 }, card: { x: 310, y: 250, s: .72 }, bar: { fx: 330, fy: 40, mx: 30, my: uh - 50, w: 260 } };
+      if (tall) return { foe: { x: 360, y: uh * .66, s: this.shot === 'close' ? .82 : this.shot === 'wide' ? .6 : .7 }, me: { x: 168, y: uh - 112, s: .66 }, tx: { x: 30, y: 74, w: 560, size: 45 }, card: { x: 310, y: 250, s: .72 }, bar: { fx: 330, fy: 40, mx: 30, my: uh - 50, w: 260 } };
       const L = { foe: { x: uw * .735, y: 690, s: .9 }, me: { x: uw * .235, y: 978, s: 1.18 }, tx: { x: uw * .052, y: 82, w: uw * .5, size: 66 * fs }, card: { x: uw * .3, y: 285, s: 1 }, bar: { fx: uw * .66, fy: 1026, mx: uw * .052, my: 1026, w: uw * .27 } };
       if (film === 'scroll') Object.assign(L, { foe: { x: uw * .765, y: 742, s: .78 }, me: { x: uw * .3, y: 930, s: .98 }, tx: { x: uw * .1, y: 130, w: uw * .46, size: 64 * fs }, card: { x: uw * .32, y: 320, s: .94 } });
       if (film === 'giant') Object.assign(L, { foe: { x: uw * .62, y: 790, s: 1.22 }, me: { x: uw * .2, y: 1000, s: .98 }, tx: { x: uw * .12, y: 688, w: uw * .76, size: 68 * fs }, card: { x: uw * .5, y: 770, s: .88 }, bar: { fx: uw * .69, fy: 1040, mx: uw * .04, my: 1040, w: uw * .27 } });
